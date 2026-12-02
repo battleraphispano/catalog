@@ -163,6 +163,8 @@
       align-items: flex-start;
       gap: 1rem;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 50;
     }
 
     /* Pestaña "Países" elegante y lista desplegable vertical */
@@ -171,6 +173,8 @@
       flex-direction: column;
       gap: 0.5rem;
       width: 240px;
+      position: relative;
+      z-index: 60;
     }
 
     .countries-tabs-row {
@@ -217,8 +221,13 @@
       line-height: 1;
     }
 
-    /* Desplegable con animación sutil y elegante */
+    /* Desplegable flotante por encima sin empujar el contenido */
     .country-pills-drawer {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      left: 0;
+      width: 100%;
+      z-index: 100;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
@@ -226,7 +235,7 @@
       background-color: var(--card-dark);
       border: 1px solid transparent;
       border-radius: 6px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
       max-height: 0;
       opacity: 0;
       overflow: hidden;
@@ -356,6 +365,8 @@
     /* Main Section */
     .main-layout {
       padding: 1.5rem 1.5rem 4rem 1.5rem;
+      position: relative;
+      z-index: 1;
     }
 
     .section-title {
@@ -1221,7 +1232,7 @@
             </a>
             <a href="michi la mecca " class="fighter-card" data-country="cl">
               <div class="fighter-img-container">
-                <img src="michi-la-mecca.webp" alt="Michi La Mecca">
+                <img src="michi-la-mecca.jpg" alt="Michi La Mecca">
               </div>
               <div class="fighter-info">
                 <span class="fighter-name">Michi La Mecca</span>
