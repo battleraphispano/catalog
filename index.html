@@ -1782,9 +1782,11 @@
           if (window.innerWidth <= 768) {
             e.preventDefault();
             closeDrawer();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-            document.body.scrollTo({ top: 0, behavior: 'smooth' });
+            const currentY = window.scrollY || window.pageYOffset || 0;
+            window.scrollTo({ top: currentY, behavior: 'instant' });
+            requestAnimationFrame(() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
           }
         });
       }
