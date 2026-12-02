@@ -155,11 +155,132 @@
       color: var(--text-light);
     }
 
-    /* Sub-header Navigation (Debajo de la línea amarilla, alineado a la derecha, muy compacto) */
+    /* Sub-header Navigation (Debajo de la línea amarilla) */
     .subhead-nav-bar {
       padding: 0.8rem 1.5rem 0 1.5rem;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Pestaña "Países" y lista desplegable de países */
+    .countries-filter-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .countries-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .countries-tab-btn {
+      background-color: var(--card-dark);
+      color: var(--text-light);
+      border: 1px solid var(--border-color);
+      padding: 0.42rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .countries-tab-btn:hover {
+      border-color: var(--primary-yellow);
+      color: var(--primary-yellow);
+    }
+
+    .countries-tab-btn.open,
+    .countries-tab-btn.has-filter {
+      background-color: var(--primary-yellow);
+      color: var(--bg-dark);
+      border-color: var(--primary-yellow);
+    }
+
+    .active-filter-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-yellow);
+      background: rgba(255, 255, 0, 0.08);
+      border: 1px solid rgba(255, 255, 0, 0.35);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .active-filter-badge.visible {
+      display: inline-flex;
+    }
+
+    .clear-filter-btn {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0 2px;
+    }
+
+    .clear-filter-btn:hover {
+      color: var(--primary-yellow);
+    }
+
+    .country-pills-drawer {
+      display: none;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      padding: 0.5rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    .country-pills-drawer.open {
+      display: flex;
+    }
+
+    .country-pill {
+      background-color: var(--card-dark);
+      color: var(--text-light);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .country-pill:hover {
+      background-color: var(--card-hover);
+      border-color: var(--primary-yellow);
+    }
+
+    .country-pill.active {
+      background-color: var(--primary-yellow);
+      color: var(--bg-dark);
+      border-color: var(--primary-yellow);
     }
 
     .alphabet-nav-compact {
@@ -171,6 +292,7 @@
       border-radius: 4px;
       border: 1px solid var(--border-color);
       width: fit-content;
+      margin-left: auto;
     }
 
     .letter-btn {
@@ -350,6 +472,16 @@
       .subhead-nav-bar {
         justify-content: center;
       }
+      .countries-filter-wrapper {
+        width: 100%;
+        align-items: center;
+      }
+      .countries-tabs-row {
+        justify-content: center;
+      }
+      .alphabet-nav-compact {
+        margin-left: 0;
+      }
       .author-container {
         justify-content: center;
       }
@@ -357,6 +489,25 @@
 
     /* ESTILOS ESPECÍFICOS PARA DISPOSITIVOS MÓVILES */
     @media (max-width: 768px) {
+      .country-pills-drawer.open {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding: 0.55rem 0.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .country-pills-drawer.open::-webkit-scrollbar {
+        display: none;
+      }
+
+      .country-pill {
+        flex-shrink: 0;
+        font-size: 0.72rem;
+        padding: 0.34rem 0.65rem;
+      }
+
       .fighters-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 0.8rem;
@@ -462,7 +613,7 @@
           <h1>Catálogo de <span>Battle Rap Hispano</span></h1>
           <div class="header-bottom-bar">
             <div class="stats-bar">
-              <span><strong>86</strong> Perfiles</span>
+              <span><strong id="profiles-count">86</strong> Perfiles</span>
               <span><strong>A - Z</strong> Alfabético</span>
             </div>
             <div class="author-container">
@@ -481,6 +632,44 @@
 
   <!-- Navegación debajo de la línea amarilla -->
   <div class="container subhead-nav-bar">
+    <!-- Pestaña "Países" desplegable -->
+    <div class="countries-filter-wrapper">
+      <div class="countries-tabs-row">
+        <button type="button" id="countries-tab-toggle" class="countries-tab-btn" aria-expanded="false" aria-controls="country-pills-drawer">
+          <span>🌎 Países</span>
+          <span id="countries-arrow">▾</span>
+        </button>
+
+        <div id="active-filter-badge" class="active-filter-badge">
+          <span id="active-filter-text"></span>
+          <button type="button" id="clear-filter-btn" class="clear-filter-btn" title="Quitar filtro">× Ver todos</button>
+        </div>
+      </div>
+
+      <div id="country-pills-drawer" class="country-pills-drawer" role="region" aria-label="Filtrar por país">
+        <button type="button" class="country-pill active" data-country="todos">🌎 Todos</button>
+        <button type="button" class="country-pill" data-country="ar">🇦🇷 Argentina</button>
+        <button type="button" class="country-pill" data-country="bo">🇧🇴 Bolivia</button>
+        <button type="button" class="country-pill" data-country="cl">🇨🇱 Chile</button>
+        <button type="button" class="country-pill" data-country="co">🇨🇴 Colombia</button>
+        <button type="button" class="country-pill" data-country="cr">🇨🇷 Costa Rica</button>
+        <button type="button" class="country-pill" data-country="cu">🇨🇺 Cuba</button>
+        <button type="button" class="country-pill" data-country="ec">🇪🇨 Ecuador</button>
+        <button type="button" class="country-pill" data-country="sv">🇸🇻 El Salvador</button>
+        <button type="button" class="country-pill" data-country="es">🇪🇸 España</button>
+        <button type="button" class="country-pill" data-country="gt">🇬🇹 Guatemala</button>
+        <button type="button" class="country-pill" data-country="hn">🇭🇳 Honduras</button>
+        <button type="button" class="country-pill" data-country="mx">🇲🇽 México</button>
+        <button type="button" class="country-pill" data-country="ni">🇳🇮 Nicaragua</button>
+        <button type="button" class="country-pill" data-country="pa">🇵🇦 Panamá</button>
+        <button type="button" class="country-pill" data-country="py">🇵🇾 Paraguay</button>
+        <button type="button" class="country-pill" data-country="pe">🇵🇪 Perú</button>
+        <button type="button" class="country-pill" data-country="do">🇩🇴 República Dominicana</button>
+        <button type="button" class="country-pill" data-country="uy">🇺🇾 Uruguay</button>
+        <button type="button" class="country-pill" data-country="ve">🇻🇪 Venezuela</button>
+      </div>
+    </div>
+
     <div class="alphabet-nav-compact">
       <a href="#letter-A" class="letter-btn active">A</a>
       <a href="#letter-B" class="letter-btn active">B</a>
@@ -522,7 +711,7 @@
       <div class="letter-group-container" id="letter-A">
         <h2 class="letter-group-title">A</h2>
         <div class="fighters-grid">
-          <a href="accordem-rkah" class="fighter-card">
+          <a href="accordem-rkah" class="fighter-card" data-country="mx">
             <div class="fighter-img-container">
               <img src="accordem-rkah.jpg" alt="Accordem Rkah">
             </div>
@@ -530,7 +719,7 @@
               <span class="fighter-name">Accordem Rkah</span>
             </div>
           </a>
-          <a href="aczino" class="fighter-card">
+          <a href="aczino" class="fighter-card" data-country="mx">
             <div class="fighter-img-container">
               <img src="aczino.jpg" alt="Aczino">
             </div>
@@ -538,7 +727,7 @@
               <span class="fighter-name">Aczino</span>
             </div>
           </a>
-          <a href="aka-ele" class="fighter-card">
+          <a href="aka-ele" class="fighter-card" data-country="co">
             <div class="fighter-img-container">
               <img src="aka-ele.JPG" alt="Aka Ele">
             </div>
@@ -546,7 +735,7 @@
               <span class="fighter-name">Aka Ele</span>
             </div>
           </a>
-          <a href="ang" class="fighter-card">
+          <a href="ang" class="fighter-card" data-country="pe">
             <div class="fighter-img-container">
               <img src="ang.jpg" alt="Ang">
             </div>
@@ -554,7 +743,7 @@
               <span class="fighter-name">Ang</span>
             </div>
           </a>
-                    <a href="animo" class="fighter-card">
+          <a href="animo" class="fighter-card" data-country="cl">
             <div class="fighter-img-container">
               <img src="animo.jfif" alt="Ánimo">
             </div>
@@ -562,7 +751,7 @@
               <span class="fighter-name">Ánimo</span>
             </div>
           </a>
-          <a href="as-one" class="fighter-card">
+          <a href="as-one" class="fighter-card" data-country="ar">
             <div class="fighter-img-container">
               <img src="as-one.webp" alt="As One">
             </div>
@@ -570,7 +759,7 @@
               <span class="fighter-name">As One</span>
             </div>
           </a>
-          <a href="aveldomain" class="fighter-card">
+          <a href="aveldomain" class="fighter-card" data-country="mx">
             <div class="fighter-img-container">
               <img src="aveldomain.JPG" alt="Aveldomain">
             </div>
@@ -578,7 +767,7 @@
               <span class="fighter-name">Aveldomain</span>
             </div>
           </a>
-                 <a href="azma" class="fighter-card">
+          <a href="azma" class="fighter-card" data-country="cl">
             <div class="fighter-img-container">
               <img src="azma.jfif" alt="Azma">
             </div>
@@ -593,7 +782,7 @@
       <div class="letter-group-container" id="letter-B">
         <h2 class="letter-group-title">B</h2>
         <div class="fighters-grid">
-         <a href="benjast" class="fighter-card">
+          <a href="benjast" class="fighter-card" data-country="cl">
             <div class="fighter-img-container">
               <img src="benjast.webp" alt="Benjast">
             </div>
@@ -601,7 +790,7 @@
               <span class="fighter-name">Benjast</span>
             </div>
           </a>
-          <a href="bha" class="fighter-card">
+          <a href="bha" class="fighter-card" data-country="es">
             <div class="fighter-img-container">
               <img src="bha.jpg" alt="Bha">
             </div>
@@ -609,7 +798,7 @@
               <span class="fighter-name">Bha</span>
             </div>
           </a>
-           <a href="big-killa" class="fighter-card">
+          <a href="big-killa" class="fighter-card" data-country="co">
             <div class="fighter-img-container">
               <img src="big-killa.JPG" alt="Big Killa">
             </div>
@@ -617,7 +806,7 @@
               <span class="fighter-name">Big Killa</span>
             </div>
           </a>
-          <a href="big-soul" class="fighter-card">
+          <a href="big-soul" class="fighter-card" data-country="ar">
             <div class="fighter-img-container">
               <img src="big-soul.jpg" alt="Big Soul">
             </div>
@@ -625,7 +814,7 @@
               <span class="fighter-name">Big Soul</span>
             </div>
           </a>
-          <a href="biopsz" class="fighter-card">
+          <a href="biopsz" class="fighter-card" data-country="mx">
             <div class="fighter-img-container">
               <img src="biopsz.webp" alt="Biopsz">
             </div>
@@ -633,7 +822,7 @@
               <span class="fighter-name">Biopsz</span>
             </div>
           </a>
-          <a href="bizor" class="fighter-card">
+          <a href="bizor" class="fighter-card" data-country="mx">
             <div class="fighter-img-container">
               <img src="bizor.jpg" alt="Bizor">
             </div>
@@ -641,7 +830,7 @@
               <span class="fighter-name">Bizor</span>
             </div>
           </a>
-                    <a href="blon" class="fighter-card">
+          <a href="blon" class="fighter-card" data-country="es">
             <div class="fighter-img-container">
               <img src="blon.jpg" alt="Blon">
             </div>
@@ -649,7 +838,7 @@
               <span class="fighter-name">Blon</span>
             </div>
           </a>
-          <a href="blue-one" class="fighter-card">
+          <a href="blue-one" class="fighter-card" data-country="mx">
             <div class="fighter-img-container">
               <img src="blue-one.jpg" alt="Blue One">
             </div>
@@ -657,7 +846,7 @@
               <span class="fighter-name">Blue One</span>
             </div>
           </a>
-          <a href="bull-romero" class="fighter-card">
+          <a href="bull-romero" class="fighter-card" data-country="mx">
             <div class="fighter-img-container">
               <img src="bull-romero.JPG" alt="Bull Romero">
             </div>
@@ -672,7 +861,7 @@
       <div class="letter-group-container" id="letter-C">
         <h2 class="letter-group-title">C</h2>
         <div class="fighters-grid">
-          <a href="cevladé" class="fighter-card">
+          <a href="cevladé" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="cevladé.webp" alt="Cevladé">
             </div>
@@ -680,7 +869,7 @@
               <span class="fighter-name">Cevladé</span>
             </div>
           </a>
-          <a href="chili-parker" class="fighter-card">
+          <a href="chili-parker" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="chili-parker.JPG" alt="Chili Parker">
             </div>
@@ -695,7 +884,7 @@
       <div class="letter-group-container" id="letter-D">
         <h2 class="letter-group-title">D</h2>
         <div class="fighters-grid">
-          <a href="d-glocks" class="fighter-card">
+          <a href="d-glocks" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="d-glocks.JPG" alt="D Glocks">
             </div>
@@ -703,7 +892,7 @@
               <span class="fighter-name">D Glocks</span>
             </div>
           </a>
-          <a href="danger-ak" class="fighter-card">
+          <a href="danger-ak" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="danger-ak.jpg" alt="Danger AK">
             </div>
@@ -711,7 +900,7 @@
               <span class="fighter-name">Danger AK</span>
             </div>
           </a>
-          <a href="dante" class="fighter-card">
+          <a href="dante" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="dante.jpg" alt="Dante">
             </div>
@@ -719,7 +908,7 @@
               <span class="fighter-name">Dante</span>
             </div>
           </a>
-                    <a href="david" class="fighter-card">
+          <a href="david" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="david.jpg" alt="David">
             </div>
@@ -727,7 +916,7 @@
               <span class="fighter-name">David</span>
             </div>
           </a>
-          <a href="denter" class="fighter-card">
+          <a href="denter" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="denter.JPG" alt="Denter">
             </div>
@@ -735,7 +924,7 @@
               <span class="fighter-name">Denter</span>
             </div>
           </a>
-                 <a href="divine" class="fighter-card">
+          <a href="divine" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="divine.jpg" alt="Divine">
             </div>
@@ -743,7 +932,7 @@
               <span class="fighter-name">Divine</span>
             </div>
           </a>
-          <a href="doble-n" class="fighter-card">
+          <a href="doble-n" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="doble-n.jpg" alt="Doble N">
             </div>
@@ -751,7 +940,7 @@
               <span class="fighter-name">Doble N</span>
             </div>
           </a>
-          <a href="driock-ak" class="fighter-card">
+          <a href="driock-ak" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="driock-ak.jpg" alt="Driock AK">
             </div>
@@ -766,7 +955,7 @@
       <div class="letter-group-container" id="letter-E">
         <h2 class="letter-group-title">E</h2>
         <div class="fighters-grid">
-          <a href="eds-one" class="fighter-card">
+          <a href="eds-one" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="eds-one.webp" alt="Eds One">
             </div>
@@ -774,7 +963,7 @@
               <span class="fighter-name">Eds One</span>
             </div>
           </a>
-          <a href="emesh" class="fighter-card">
+          <a href="emesh" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="emesh.webp" alt="Emesh">
             </div>
@@ -782,7 +971,7 @@
               <span class="fighter-name">Emesh</span>
             </div>
           </a>
-          <a href="eptos-uno" class="fighter-card">
+          <a href="eptos-uno" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="eptos-uno.jpg" alt="Eptos Uno">
             </div>
@@ -797,7 +986,7 @@
       <div class="letter-group-container" id="letter-F">
         <h2 class="letter-group-title">F</h2>
         <div class="fighters-grid">
-          <a href="faruz-feet" class="fighter-card">
+          <a href="faruz-feet" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="faruz-feet.jpg" alt="Faruz Feet">
             </div>
@@ -805,7 +994,7 @@
               <span class="fighter-name">Faruz Feet</span>
             </div>
           </a>
-          <a href="fresco-feo" class="fighter-card">
+          <a href="fresco-feo" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="fresco-feo.jpg" alt="Fresco Feo">
             </div>
@@ -820,7 +1009,7 @@
       <div class="letter-group-container" id="letter-G">
         <h2 class="letter-group-title">G</h2>
         <div class="fighters-grid">
-          <a href="gino" class="fighter-card">
+          <a href="gino" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="gino.jpg" alt="Gino">
             </div>
@@ -828,7 +1017,7 @@
               <span class="fighter-name">Gino</span>
             </div>
           </a>
-          <a href="giro" class="fighter-card">
+          <a href="giro" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="giro.webp" alt="Giro">
             </div>
@@ -836,7 +1025,7 @@
               <span class="fighter-name">Giro</span>
             </div>
           </a>
-          <a href="grave" class="fighter-card">
+          <a href="grave" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="grave.jpg" alt="Grave">
             </div>
@@ -844,7 +1033,7 @@
               <span class="fighter-name">Grave</span>
             </div>
           </a>
-          <a href="gustavo-ramos" class="fighter-card">
+          <a href="gustavo-ramos" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="gustavo-ramos.webp" alt="Gustavo Ramos">
             </div>
@@ -859,7 +1048,7 @@
       <div class="letter-group-container" id="letter-I">
         <h2 class="letter-group-title">I</h2>
         <div class="fighters-grid">
-          <a href="ill-mascaras" class="fighter-card">
+          <a href="ill-mascaras" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="ill-mascaras.webp" alt="Ill Mascaras">
             </div>
@@ -874,7 +1063,7 @@
       <div class="letter-group-container" id="letter-J">
         <h2 class="letter-group-title">J</h2>
         <div class="fighters-grid">
-          <a href="jokker" class="fighter-card">
+          <a href="jokker" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="jokker.jpg" alt="Jokker">
             </div>
@@ -882,7 +1071,7 @@
               <span class="fighter-name">Jokker</span>
             </div>
           </a>
-          <a href="jony-beltran" class="fighter-card">
+          <a href="jony-beltran" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="jony-beltran.jfif" alt="Jony Beltrán">
             </div>
@@ -890,7 +1079,7 @@
               <span class="fighter-name">Jony Beltrán</span>
             </div>
           </a>
-          <a href="juan-zarate" class="fighter-card">
+          <a href="juan-zarate" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="juan-zarate.jpg" alt="Juan Zárate">
             </div>
@@ -905,7 +1094,7 @@
       <div class="letter-group-container" id="letter-K">
         <h2 class="letter-group-title">K</h2>
         <div class="fighters-grid">
-                  <a href="kb" class="fighter-card">
+          <a href="kb" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="kb.jpg" alt="KB">
             </div>
@@ -913,7 +1102,7 @@
               <span class="fighter-name">KB</span>
             </div>
           </a>
-          <a href="kidd-m" class="fighter-card">
+          <a href="kidd-m" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="kidd-m.jpg" alt="Kidd M">
             </div>
@@ -921,7 +1110,7 @@
               <span class="fighter-name">Kidd M</span>
             </div>
           </a>
-          <a href="kooper-kaiser" class="fighter-card">
+          <a href="kooper-kaiser" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="kooper-kaiser.jpg" alt="Kooper Kaiser">
             </div>
@@ -936,7 +1125,7 @@
       <div class="letter-group-container" id="letter-L">
         <h2 class="letter-group-title">L</h2>
         <div class="fighters-grid">
-          <a href="laucha" class="fighter-card">
+          <a href="laucha" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="laucha.JPG" alt="Laucha">
             </div>
@@ -944,7 +1133,7 @@
               <span class="fighter-name">Laucha</span>
             </div>
           </a>
-          <a href="letra-3" class="fighter-card">
+          <a href="letra-3" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="letra-3.JPG" alt="Letra 3">
             </div>
@@ -952,7 +1141,7 @@
               <span class="fighter-name">Letra 3</span>
             </div>
           </a>
-                <a href="low" class="fighter-card">
+          <a href="low" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="low.jpg" alt="Low">
             </div>
@@ -960,7 +1149,7 @@
               <span class="fighter-name">Low</span>
             </div>
           </a>
-          <a href="luciano-soto" class="fighter-card">
+          <a href="luciano-soto" class="fighter-card" data-country="cl">
             <div class="fighter-img-container">
               <img src="luciano-soto.webp" alt="Luciano Soto">
             </div>
@@ -975,7 +1164,7 @@
       <div class="letter-group-container" id="letter-M">
         <h2 class="letter-group-title">M</h2>
         <div class="fighters-grid">
-          <a href="majia" class="fighter-card">
+          <a href="majia" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="majia.jpg" alt="Majia">
             </div>
@@ -983,7 +1172,7 @@
               <span class="fighter-name">Majia</span>
             </div>
           </a>
-          <a href="martin-cash" class="fighter-card">
+          <a href="martin-cash" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="martin-cash.jpg" alt="Martin Cash">
             </div>
@@ -991,7 +1180,7 @@
               <span class="fighter-name">Martin Cash</span>
             </div>
           </a>
-          <a href="mecal" class="fighter-card">
+          <a href="mecal" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="mecal.jpg" alt="Mecal">
             </div>
@@ -999,7 +1188,7 @@
               <span class="fighter-name">Mecal</span>
             </div>
           </a>
-          <a href="mega-one" class="fighter-card">
+          <a href="mega-one" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="mega-one.JPG" alt="Mega One">
             </div>
@@ -1007,7 +1196,7 @@
               <span class="fighter-name">Mega One</span>
             </div>
           </a>
-                 <a href="michi la mecca " class="fighter-card">
+          <a href="michi la mecca " class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="michi-la-mecca.jpg" alt="Michi La Mecca">
             </div>
@@ -1015,7 +1204,7 @@
               <span class="fighter-name">Michi La Mecca</span>
             </div>
           </a>
-                   <a href="morbus-zonicko" class="fighter-card">
+          <a href="morbus-zonicko" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="morbus-zonicko.jpg" alt="Morbus Zonicko">
             </div>
@@ -1023,7 +1212,7 @@
               <span class="fighter-name">Morbus Zonicko</span>
             </div>
           </a>
-                    <a href="muelas-de-gallo" class="fighter-card">
+          <a href="muelas-de-gallo" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="muelas-de-gallo.jpg" alt="Muelas de Gallo">
             </div>
@@ -1038,7 +1227,7 @@
       <div class="letter-group-container" id="letter-N">
         <h2 class="letter-group-title">N</h2>
         <div class="fighters-grid">
-                    <a href="namir" class="fighter-card">
+          <a href="namir" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="namir.jfif" alt="Namir">
             </div>
@@ -1046,7 +1235,7 @@
               <span class="fighter-name">Namir</span>
             </div>
           </a>
-          <a href="narra-mc" class="fighter-card">
+          <a href="narra-mc" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="narra-mc.jpg" alt="Narra MC">
             </div>
@@ -1054,7 +1243,7 @@
               <span class="fighter-name">Narra MC</span>
             </div>
           </a>
-          <a href="nefi" class="fighter-card">
+          <a href="nefi" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="nefi.jpg" alt="Nefi">
             </div>
@@ -1062,7 +1251,7 @@
               <span class="fighter-name">Nefi</span>
             </div>
           </a>
-          <a href="neoc" class="fighter-card">
+          <a href="neoc" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="neoc.jpg" alt="Neoc">
             </div>
@@ -1070,7 +1259,7 @@
               <span class="fighter-name">Neoc</span>
             </div>
           </a>
-                 <a href="nikoviento" class="fighter-card">
+          <a href="nikoviento" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="nikoviento.webp" alt="Nikoviento">
             </div>
@@ -1078,7 +1267,7 @@
               <span class="fighter-name">Nikoviento</span>
             </div>
           </a>
-          <a href="nyd" class="fighter-card">
+          <a href="nyd" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="nyd.webp" alt="NyD">
             </div>
@@ -1093,7 +1282,7 @@
       <div class="letter-group-container" id="letter-O">
         <h2 class="letter-group-title">O</h2>
         <div class="fighters-grid">
-          <a href="old-hanzo" class="fighter-card">
+          <a href="old-hanzo" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="old-hanzo.jpg" alt="Old Hanzo">
             </div>
@@ -1108,7 +1297,7 @@
       <div class="letter-group-container" id="letter-P">
         <h2 class="letter-group-title">P</h2>
         <div class="fighters-grid">
-          <a href="pache" class="fighter-card">
+          <a href="pache" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="pache.JPG" alt="Pache">
             </div>
@@ -1116,7 +1305,7 @@
               <span class="fighter-name">Pache</span>
             </div>
           </a>
-          <a href="pantera" class="fighter-card">
+          <a href="pantera" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="pantera.jpg.heic" alt="Pantera">
             </div>
@@ -1124,7 +1313,7 @@
               <span class="fighter-name">Pantera</span>
             </div>
           </a>
-          <a href="pensil1" class="fighter-card">
+          <a href="pensil1" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="pensil1.JPG" alt="Pensil1">
             </div>
@@ -1132,7 +1321,7 @@
               <span class="fighter-name">Pensil1</span>
             </div>
           </a>
-          <a href="pichi" class="fighter-card">
+          <a href="pichi" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="pichi.webp" alt="Pichi">
             </div>
@@ -1140,7 +1329,7 @@
               <span class="fighter-name">Pichi</span>
             </div>
           </a>
-                    <a href="polak" class="fighter-card">
+          <a href="polak" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="polak.jfif" alt="Polak">
             </div>
@@ -1148,7 +1337,7 @@
               <span class="fighter-name">Polak</span>
             </div>
           </a>
-          <a href="prodemm" class="fighter-card">
+          <a href="prodemm" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="prodemm.JPG" alt="Prodemm">
             </div>
@@ -1156,7 +1345,7 @@
               <span class="fighter-name">Prodemm</span>
             </div>
           </a>
-          <a href="proof" class="fighter-card">
+          <a href="proof" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="proof.jpg" alt="Proof">
             </div>
@@ -1171,7 +1360,7 @@
       <div class="letter-group-container" id="letter-Q">
         <h2 class="letter-group-title">Q</h2>
         <div class="fighters-grid">
-          <a href="quezada" class="fighter-card">
+          <a href="quezada" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="quezada.jpg" alt="Quezada">
             </div>
@@ -1186,7 +1375,7 @@
       <div class="letter-group-container" id="letter-R">
         <h2 class="letter-group-title">R</h2>
         <div class="fighters-grid">
-                    <a href="raken" class="fighter-card">
+          <a href="raken" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="raken.jpg" alt="Rayar">
             </div>
@@ -1194,7 +1383,7 @@
               <span class="fighter-name">Raken</span>
             </div>
           </a>
-          <a href="rayar" class="fighter-card">
+          <a href="rayar" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="rayar.JPG" alt="Rayar">
             </div>
@@ -1202,7 +1391,7 @@
               <span class="fighter-name">Rayar</span>
             </div>
           </a>
-          <a href="rew" class="fighter-card">
+          <a href="rew" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="rew.jfif" alt="Rew">
             </div>
@@ -1217,7 +1406,7 @@
       <div class="letter-group-container" id="letter-S">
         <h2 class="letter-group-title">S</h2>
         <div class="fighters-grid">
-          <a href="sawi-elekipo" class="fighter-card">
+          <a href="sawi-elekipo" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="sawi-elekipo.jpg" alt="Sawi Elekipo">
             </div>
@@ -1225,7 +1414,7 @@
               <span class="fighter-name">Sawi Elekipo</span>
             </div>
           </a>
-          <a href="sempiterno" class="fighter-card">
+          <a href="sempiterno" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="sempiterno.jpg" alt="Sempiterno">
             </div>
@@ -1233,7 +1422,7 @@
               <span class="fighter-name">Sempiterno</span>
             </div>
           </a>
-          <a href="sipo" class="fighter-card">
+          <a href="sipo" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="sipo.webp" alt="Sipo">
             </div>
@@ -1241,7 +1430,7 @@
               <span class="fighter-name">Sipo</span>
             </div>
           </a>
-          <a href="sonck" class="fighter-card">
+          <a href="sonck" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="sonck.JPG" alt="Sonck">
             </div>
@@ -1249,7 +1438,7 @@
               <span class="fighter-name">Sonck</span>
             </div>
           </a>
-          <a href="su-fire" class="fighter-card">
+          <a href="su-fire" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="su-fire.jpg" alt="Su Fire">
             </div>
@@ -1264,7 +1453,7 @@
       <div class="letter-group-container" id="letter-T">
         <h2 class="letter-group-title">T</h2>
         <div class="fighters-grid">
-               <a href="tavo-morales" class="fighter-card">
+          <a href="tavo-morales" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="tavo-morales.JPG" alt="Tavo Morales">
             </div>
@@ -1272,7 +1461,7 @@
               <span class="fighter-name">Tavo Morales</span>
             </div>
           </a>
-          <a href="terro" class="fighter-card">
+          <a href="terro" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="terro.jpg" alt="Terro">
             </div>
@@ -1280,7 +1469,7 @@
               <span class="fighter-name">Terro</span>
             </div>
           </a>
-          <a href="tetra" class="fighter-card">
+          <a href="tetra" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="tetra.jpg" alt="Tetra">
             </div>
@@ -1288,7 +1477,7 @@
               <span class="fighter-name">Tetra</span>
             </div>
           </a>
-          <a href="thenxor" class="fighter-card">
+          <a href="thenxor" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="thenxor.webp" alt="Thenxor">
             </div>
@@ -1296,7 +1485,7 @@
               <span class="fighter-name">Thenxor</span>
             </div>
           </a>
-          <a href="tommy-hhb" class="fighter-card">
+          <a href="tommy-hhb" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="tommy-hhb.png" alt="Tommy HHB">
             </div>
@@ -1304,35 +1493,37 @@
               <span class="fighter-name">Tommy HHB</span>
             </div>
           </a>
-          <a href="toro" class="fighter-card">
+          <a href="toro" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="toro.jpg" alt="Toro">
             </div>
             <div class="fighter-info">
               <span class="fighter-name">Toro</span>
-          </div>
+            </div>
           </a>
         </div>
       </div>
-        <!-- GRUPO X -->
+
+      <!-- GRUPO X -->
       <div class="letter-group-container" id="letter-X">
         <h2 class="letter-group-title">X</h2>
         <div class="fighters-grid">
-          <a href="xlmen" class="fighter-card">
+          <a href="xlmen" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="xlmen.webp" alt="XLmen">
             </div>
             <div class="fighter-info">
               <span class="fighter-name">XLmen</span>
-          </div>
+            </div>
           </a>
         </div>
       </div>
-                <!-- GRUPO Z -->
+
+      <!-- GRUPO Z -->
       <div class="letter-group-container" id="letter-Z">
         <h2 class="letter-group-title">Z</h2>
         <div class="fighters-grid">
-          <a href="zacro" class="fighter-card">
+          <a href="zacro" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="zacro.jfif" alt="Zacro">
             </div>
@@ -1340,7 +1531,7 @@
               <span class="fighter-name">Zacro</span>
             </div>
           </a>
-                    <a href="zala" class="fighter-card">
+          <a href="zala" class="fighter-card" data-country="">
             <div class="fighter-img-container">
               <img src="zala.jfif" alt="Zala">
             </div>
@@ -1361,6 +1552,76 @@
     </svg>
     <span>Inicio</span>
   </a>
+
+  <script>
+    (function () {
+      const tabToggle = document.getElementById('countries-tab-toggle');
+      const tabArrow = document.getElementById('countries-arrow');
+      const drawer = document.getElementById('country-pills-drawer');
+      const countryPills = document.querySelectorAll('.country-pill');
+      const letterContainers = document.querySelectorAll('.letter-group-container');
+      const profilesCountEl = document.getElementById('profiles-count');
+      const activeFilterBadge = document.getElementById('active-filter-badge');
+      const activeFilterText = document.getElementById('active-filter-text');
+      const clearFilterBtn = document.getElementById('clear-filter-btn');
+
+      tabToggle.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('open');
+        tabToggle.classList.toggle('open', isOpen);
+        tabToggle.setAttribute('aria-expanded', String(isOpen));
+        tabArrow.textContent = isOpen ? '▴' : '▾';
+      });
+
+      function applyCountryFilter(countryCode, labelText) {
+        let totalVisible = 0;
+
+        countryPills.forEach(pill => {
+          pill.classList.toggle('active', pill.dataset.country === countryCode);
+        });
+
+        letterContainers.forEach(container => {
+          const cardsInGroup = container.querySelectorAll('.fighter-card');
+          let visibleInGroup = 0;
+
+          cardsInGroup.forEach(card => {
+            const cardCountry = (card.dataset.country || '').trim().toLowerCase();
+            const matches = countryCode === 'todos' || cardCountry === countryCode;
+
+            card.style.display = matches ? '' : 'none';
+            if (matches) {
+              visibleInGroup++;
+              totalVisible++;
+            }
+          });
+
+          container.style.display = visibleInGroup === 0 ? 'none' : '';
+        });
+
+        profilesCountEl.textContent = totalVisible;
+
+        if (countryCode === 'todos') {
+          activeFilterBadge.classList.remove('visible');
+          tabToggle.classList.remove('has-filter');
+        } else {
+          activeFilterText.textContent = `Filtro: ${labelText}`;
+          activeFilterBadge.classList.add('visible');
+          tabToggle.classList.add('has-filter');
+        }
+      }
+
+      countryPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const country = pill.dataset.country;
+          const label = pill.textContent.trim();
+          applyCountryFilter(country, label);
+        });
+      });
+
+      clearFilterBtn.addEventListener('click', () => {
+        applyCountryFilter('todos', '🌎 Todos');
+      });
+    })();
+  </script>
 
 </body>
 </html>
