@@ -335,6 +335,7 @@
       border: 1px solid var(--border-color);
       width: fit-content;
       margin-left: auto;
+      transition: opacity 0.25s ease;
     }
 
     .letter-btn {
@@ -696,7 +697,7 @@
       <div id="country-pills-drawer" class="country-pills-drawer" role="region" aria-label="Filtrar por país"></div>
     </div>
 
-    <div class="alphabet-nav-compact">
+    <div id="alphabet-nav" class="alphabet-nav-compact">
       <a href="#letter-A" class="letter-btn active">A</a>
       <a href="#letter-B" class="letter-btn active">B</a>
       <a href="#letter-C" class="letter-btn active">C</a>
@@ -1232,7 +1233,7 @@
             </a>
             <a href="michi la mecca " class="fighter-card" data-country="cl">
               <div class="fighter-img-container">
-                <img src="michi-la-mecca.webp" alt="Michi La Mecca">
+                <img src="michi-la-mecca.jpg" alt="Michi La Mecca">
               </div>
               <div class="fighter-info">
                 <span class="fighter-name">Michi La Mecca</span>
@@ -1607,6 +1608,7 @@
       const tabToggle = document.getElementById('countries-tab-toggle');
       const tabArrow = document.getElementById('countries-arrow');
       const drawer = document.getElementById('country-pills-drawer');
+      const alphabetNav = document.getElementById('alphabet-nav');
       const fighterCards = document.querySelectorAll('#alphabetical-groups-wrapper .fighter-card');
       const alphabeticalWrapper = document.getElementById('alphabetical-groups-wrapper');
       const countryFilteredView = document.getElementById('country-filtered-view');
@@ -1736,6 +1738,7 @@
           countryFilteredView.classList.remove('active');
           countryFilteredGrid.innerHTML = '';
           alphabeticalWrapper.style.display = '';
+          alphabetNav.style.display = ''; // Se vuelve a mostrar la navegación alfabética al seleccionar "Todos"
           profilesCountEl.textContent = fighterCards.length;
           return;
         }
@@ -1760,6 +1763,7 @@
         const info = COUNTRY_CATALOG[countryCode] || { name: countryCode.toUpperCase(), flag: '🏳️' };
         countryFilteredHeader.innerHTML = `${getFlagHTML(countryCode, info.name)}<span>${info.name}</span>`;
         alphabeticalWrapper.style.display = 'none';
+        alphabetNav.style.display = 'none'; // Se oculta la navegación alfabética al filtrar por un país
         countryFilteredView.classList.add('active');
         profilesCountEl.textContent = matchingCards.length;
       }
