@@ -205,8 +205,7 @@
       color: var(--primary-yellow);
     }
 
-    .countries-tab-btn.open,
-    .countries-tab-btn.has-filter {
+    .countries-tab-btn.open {
       background: var(--primary-yellow);
       color: var(--bg-dark);
       border-color: var(--primary-yellow);
@@ -218,19 +217,35 @@
       line-height: 1;
     }
 
+    /* Desplegable con animación sutil y elegante */
     .country-pills-drawer {
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 0.35rem;
-      padding: 0.45rem;
+      padding: 0;
       background-color: var(--card-dark);
-      border: 1px solid #262626;
+      border: 1px solid transparent;
       border-radius: 6px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.25s ease,
+                  transform 0.3s ease,
+                  padding 0.3s ease,
+                  border-color 0.3s ease;
     }
 
     .country-pills-drawer.open {
-      display: flex;
+      padding: 0.45rem;
+      max-height: 500px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      border-color: #262626;
     }
 
     .country-pill {
@@ -248,7 +263,7 @@
       gap: 0.55rem;
       width: 100%;
       text-align: left;
-      transition: all 0.2s ease;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .country-flag {
@@ -279,6 +294,26 @@
       background-color: var(--primary-yellow);
       color: var(--bg-dark);
       border-color: var(--primary-yellow);
+    }
+
+    .country-pill.filter-flash {
+      transform: translateX(3px);
+      box-shadow: 0 0 14px rgba(255, 255, 0, 0.22);
+    }
+
+    @keyframes fadeInCatalog {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .catalog-transition-in {
+      animation: fadeInCatalog 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .alphabet-nav-compact {
@@ -1606,6 +1641,21 @@
         tabArrow.textContent = '▾';
       }
 
+      function triggerGentleEffect(targetEl, pillEl) {
+        if (pillEl) {
+          pillEl.classList.remove('filter-flash');
+          void pillEl.offsetWidth;
+          pillEl.classList.add('filter-flash');
+          setTimeout(() => pillEl.classList.remove('filter-flash'), 300);
+        }
+        if (targetEl) {
+          targetEl.classList.remove('catalog-transition-in');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('catalog-transition-in');
+          setTimeout(() => targetEl.classList.remove('catalog-transition-in'), 340);
+        }
+      }
+
       function getActiveCountriesFromCards() {
         const codes = new Set();
         fighterCards.forEach(card => {
@@ -1631,6 +1681,7 @@
         allBtn.textContent = 'Todos';
         allBtn.addEventListener('click', () => {
           applyCountryFilter(null);
+          triggerGentleEffect(alphabeticalWrapper, allBtn);
           closeDrawer();
         });
         drawer.appendChild(allBtn);
@@ -1645,6 +1696,7 @@
 
           btn.addEventListener('click', () => {
             applyCountryFilter(code);
+            triggerGentleEffect(countryFilteredView, btn);
             closeDrawer();
           });
 
@@ -1669,7 +1721,6 @@
           countryFilteredGrid.innerHTML = '';
           alphabeticalWrapper.style.display = '';
           profilesCountEl.textContent = fighterCards.length;
-          tabToggle.classList.remove('has-filter');
           return;
         }
 
@@ -1695,7 +1746,6 @@
         alphabeticalWrapper.style.display = 'none';
         countryFilteredView.classList.add('active');
         profilesCountEl.textContent = matchingCards.length;
-        tabToggle.classList.add('has-filter');
       }
 
       tabToggle.addEventListener('click', () => {
