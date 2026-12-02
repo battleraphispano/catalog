@@ -631,6 +631,14 @@
         background-color: rgba(18, 18, 18, 0.9);
         backdrop-filter: blur(4px);
         border-color: var(--border-color);
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .back-to-top-btn:active {
+        transform: scale(0.95);
+        border-color: var(--primary-yellow);
+        color: var(--primary-yellow);
       }
 
       .back-to-top-btn svg {
@@ -1233,7 +1241,7 @@
             </a>
             <a href="michi la mecca " class="fighter-card" data-country="cl">
               <div class="fighter-img-container">
-                <img src="michi-la-mecca.webp" alt="Michi La Mecca">
+                <img src="michi-la-mecca.jpg" alt="Michi La Mecca">
               </div>
               <div class="fighter-info">
                 <span class="fighter-name">Michi La Mecca</span>
@@ -1615,6 +1623,7 @@
       const countryFilteredHeader = document.getElementById('country-filtered-header');
       const countryFilteredGrid = document.getElementById('country-filtered-grid');
       const profilesCountEl = document.getElementById('profiles-count');
+      const backToTopBtn = document.querySelector('.back-to-top-btn');
 
       let activeCountry = null;
 
@@ -1738,7 +1747,7 @@
           countryFilteredView.classList.remove('active');
           countryFilteredGrid.innerHTML = '';
           alphabeticalWrapper.style.display = '';
-          alphabetNav.style.display = ''; // Se vuelve a mostrar la navegación alfabética al seleccionar "Todos"
+          alphabetNav.style.display = '';
           profilesCountEl.textContent = fighterCards.length;
           return;
         }
@@ -1763,9 +1772,21 @@
         const info = COUNTRY_CATALOG[countryCode] || { name: countryCode.toUpperCase(), flag: '🏳️' };
         countryFilteredHeader.innerHTML = `${getFlagHTML(countryCode, info.name)}<span>${info.name}</span>`;
         alphabeticalWrapper.style.display = 'none';
-        alphabetNav.style.display = 'none'; // Se oculta la navegación alfabética al filtrar por un país
+        alphabetNav.style.display = 'none';
         countryFilteredView.classList.add('active');
         profilesCountEl.textContent = matchingCards.length;
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          if (window.innerWidth <= 768) {
+            e.preventDefault();
+            closeDrawer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+            document.body.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
       }
 
       tabToggle.addEventListener('click', () => {
