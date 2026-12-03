@@ -85,18 +85,23 @@
       display: block;
     }
 
+    /* Opción 1: Subrayado editorial amarillo sutil bajo "Battle Rap Hispano" */
     .meta-info h1 {
-      font-size: 2.4rem;
+      font-size: 2.45rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: -0.5px;
-      margin-bottom: 0.8rem;
-      line-height: 1.1;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      margin-bottom: 0.85rem;
+      line-height: 1.12;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
-    .meta-info h1 span {
+    .meta-info h1 .brand-highlight {
+      display: inline-block;
       color: var(--primary-yellow);
+      padding-bottom: 0.16rem;
+      border-bottom: 2px solid rgba(255, 255, 0, 0.72);
+      box-shadow: 0 4px 18px -6px rgba(255, 255, 0, 0.28);
     }
 
     .header-bottom-bar {
@@ -161,10 +166,19 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
       position: relative;
       z-index: 50;
+    }
+
+    .right-controls-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-left: auto;
+      position: relative;
+      z-index: 60;
     }
 
     /* Pestaña "Países" elegante y lista desplegable vertical */
@@ -310,6 +324,168 @@
       box-shadow: 0 0 14px rgba(255, 255, 0, 0.22);
     }
 
+    /* Buscador con lupa */
+    .battler-search-wrapper {
+      position: relative;
+      width: 235px;
+      z-index: 60;
+    }
+
+    .battler-search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(180deg, #161616 0%, #0f0f0f 100%);
+      border: 1px solid #2b2b2b;
+      border-radius: 5px;
+      padding: 0.44rem 0.65rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .battler-search-box:focus-within {
+      border-color: var(--primary-yellow);
+      box-shadow: 0 4px 16px rgba(255, 255, 0, 0.14);
+    }
+
+    .search-icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary-yellow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .search-icon-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .battler-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .battler-search-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .search-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.1rem;
+      transition: color 0.2s ease;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--primary-yellow);
+    }
+
+    .search-results-dropdown {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      left: 0;
+      width: 100%;
+      background-color: var(--card-dark);
+      border: 1px solid #262626;
+      border-radius: 6px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85);
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 0.35rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      z-index: 120;
+    }
+
+    .search-results-dropdown.open {
+      display: flex;
+      animation: fadeInCatalog 0.2s ease;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text-light);
+      background-color: #161616;
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .search-result-item:hover,
+    .search-result-item.highlighted {
+      background-color: var(--card-hover);
+      border-color: var(--primary-yellow);
+      color: var(--primary-yellow);
+    }
+
+    .search-result-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .search-result-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: #222;
+    }
+
+    .search-result-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .search-result-country {
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .search-empty-state {
+      padding: 0.65rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     @keyframes fadeInCatalog {
       from {
         opacity: 0;
@@ -334,7 +510,6 @@
       border-radius: 4px;
       border: 1px solid var(--border-color);
       width: fit-content;
-      margin-left: auto;
       transition: opacity 0.25s ease;
     }
 
@@ -533,6 +708,9 @@
         flex-direction: column;
         text-align: center;
       }
+      .meta-info h1 {
+        font-size: 2.05rem;
+      }
       .header-bottom-bar {
         flex-direction: column;
         align-items: center;
@@ -550,6 +728,17 @@
       }
       .country-pills-drawer {
         width: 100%;
+      }
+      .right-controls-group {
+        width: 100%;
+        max-width: 320px;
+        margin-left: 0;
+        flex-direction: column;
+        align-items: center;
+      }
+      .battler-search-wrapper {
+        width: 100%;
+        max-width: 320px;
       }
       .alphabet-nav-compact {
         margin-left: 0;
@@ -671,7 +860,7 @@
           <img src="battleraphispano.png" alt="Battle Rap Hispano">
         </div>
         <div class="meta-info">
-          <h1>Catálogo de <span>Battle Rap Hispano</span></h1>
+          <h1>Catálogo de <span class="brand-highlight">Battle Rap Hispano</span></h1>
           <div class="header-bottom-bar">
             <div class="stats-bar">
               <span><strong id="profiles-count">0</strong> Perfiles</span>
@@ -705,33 +894,57 @@
       <div id="country-pills-drawer" class="country-pills-drawer" role="region" aria-label="Filtrar por país"></div>
     </div>
 
-    <div id="alphabet-nav" class="alphabet-nav-compact">
-      <a href="#letter-A" class="letter-btn active">A</a>
-      <a href="#letter-B" class="letter-btn active">B</a>
-      <a href="#letter-C" class="letter-btn active">C</a>
-      <a href="#letter-D" class="letter-btn active">D</a>
-      <a href="#letter-E" class="letter-btn active">E</a>
-      <a href="#letter-F" class="letter-btn active">F</a>
-      <a href="#letter-G" class="letter-btn active">G</a>
-      <a href="#letter-H" class="letter-btn active">H</a>
-      <a href="#letter-I" class="letter-btn active">I</a>
-      <a href="#letter-J" class="letter-btn active">J</a>
-      <a href="#letter-K" class="letter-btn active">K</a>
-      <a href="#letter-L" class="letter-btn active">L</a>
-      <a href="#letter-M" class="letter-btn active">M</a>
-      <a href="#letter-N" class="letter-btn active">N</a>
-      <a href="#letter-O" class="letter-btn active">O</a>
-      <a href="#letter-P" class="letter-btn active">P</a>
-      <a href="#letter-Q" class="letter-btn active">Q</a>
-      <a href="#letter-R" class="letter-btn active">R</a>
-      <a href="#letter-S" class="letter-btn active">S</a>
-      <a href="#letter-T" class="letter-btn active">T</a>
-      <a href="#letter-U" class="letter-btn disabled">U</a>
-      <a href="#letter-V" class="letter-btn disabled">V</a>
-      <a href="#letter-W" class="letter-btn disabled">W</a>
-      <a href="#letter-X" class="letter-btn active">X</a>
-      <a href="#letter-Y" class="letter-btn disabled">Y</a>
-      <a href="#letter-Z" class="letter-btn active">Z</a>
+    <div class="right-controls-group">
+      <!-- Buscador con lupa para ir directo al catálogo de un battler -->
+      <div class="battler-search-wrapper" id="battler-search-wrapper">
+        <div class="battler-search-box">
+          <button type="button" id="battler-search-submit" class="search-icon-btn" aria-label="Buscar battler" title="Buscar battler">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+          </button>
+          <input
+            type="search"
+            id="battler-search-input"
+            class="battler-search-input"
+            placeholder="Buscar battler..."
+            autocomplete="off"
+            aria-label="Buscar battler por nombre"
+            aria-controls="battler-search-results"
+          />
+          <button type="button" id="battler-search-clear" class="search-clear-btn" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button>
+        </div>
+        <div id="battler-search-results" class="search-results-dropdown" role="listbox" aria-label="Resultados de búsqueda de battlers"></div>
+      </div>
+
+      <div id="alphabet-nav" class="alphabet-nav-compact">
+        <a href="#letter-A" class="letter-btn active">A</a>
+        <a href="#letter-B" class="letter-btn active">B</a>
+        <a href="#letter-C" class="letter-btn active">C</a>
+        <a href="#letter-D" class="letter-btn active">D</a>
+        <a href="#letter-E" class="letter-btn active">E</a>
+        <a href="#letter-F" class="letter-btn active">F</a>
+        <a href="#letter-G" class="letter-btn active">G</a>
+        <a href="#letter-H" class="letter-btn active">H</a>
+        <a href="#letter-I" class="letter-btn active">I</a>
+        <a href="#letter-J" class="letter-btn active">J</a>
+        <a href="#letter-K" class="letter-btn active">K</a>
+        <a href="#letter-L" class="letter-btn active">L</a>
+        <a href="#letter-M" class="letter-btn active">M</a>
+        <a href="#letter-N" class="letter-btn active">N</a>
+        <a href="#letter-O" class="letter-btn active">O</a>
+        <a href="#letter-P" class="letter-btn active">P</a>
+        <a href="#letter-Q" class="letter-btn active">Q</a>
+        <a href="#letter-R" class="letter-btn active">R</a>
+        <a href="#letter-S" class="letter-btn active">S</a>
+        <a href="#letter-T" class="letter-btn active">T</a>
+        <a href="#letter-U" class="letter-btn disabled">U</a>
+        <a href="#letter-V" class="letter-btn disabled">V</a>
+        <a href="#letter-W" class="letter-btn disabled">W</a>
+        <a href="#letter-X" class="letter-btn active">X</a>
+        <a href="#letter-Y" class="letter-btn disabled">Y</a>
+        <a href="#letter-Z" class="letter-btn active">Z</a>
+      </div>
     </div>
   </div>
 
@@ -1022,7 +1235,7 @@
                 <span class="fighter-name">Eds One</span>
               </div>
             </a>
-                        <a href="el-menor" class="fighter-card" data-country="cl">
+            <a href="el-menor" class="fighter-card" data-country="cl">
               <div class="fighter-img-container">
                 <img src="el-menor.webp" alt="El Menor">
               </div>
@@ -1169,7 +1382,7 @@
                 <span class="fighter-name">KB</span>
               </div>
             </a>
-                        <a href="keyblade" class="fighter-card" data-country="es">
+            <a href="keyblade" class="fighter-card" data-country="es">
               <div class="fighter-img-container">
                 <img src="keyblade.webp" alt="Keyblade">
               </div>
@@ -1200,7 +1413,7 @@
         <div class="letter-group-container" id="letter-L">
           <h2 class="letter-group-title">L</h2>
           <div class="fighters-grid">
-                   <a href="labin" class="fighter-card" data-country="es">
+            <a href="labin" class="fighter-card" data-country="es">
               <div class="fighter-img-container">
                 <img src="labin.webp" alt="Labin">
               </div>
@@ -1474,7 +1687,7 @@
                 <span class="fighter-name">Rayar</span>
               </div>
             </a>
-                        <a href="renne" class="fighter-card" data-country="mx">
+            <a href="renne" class="fighter-card" data-country="mx">
               <div class="fighter-img-container">
                 <img src="renne.webp" alt="Renne">
               </div>
@@ -1673,10 +1886,41 @@
       const profilesCountEl = document.getElementById('profiles-count');
       const backToTopBtn = document.querySelector('.back-to-top-btn');
 
+      const searchWrapper = document.getElementById('battler-search-wrapper');
+      const searchInput = document.getElementById('battler-search-input');
+      const searchClearBtn = document.getElementById('battler-search-clear');
+      const searchSubmitBtn = document.getElementById('battler-search-submit');
+      const searchResultsDropdown = document.getElementById('battler-search-results');
+
       let activeCountry = null;
+      let highlightedSearchIndex = -1;
+
+      function normalizeText(str) {
+        return (str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
 
       function getAllFighterCards() {
         return Array.from(alphabeticalWrapper.querySelectorAll('.fighter-card'));
+      }
+
+      function getBattlersIndex() {
+        return getAllFighterCards().map(card => {
+          const name = (card.querySelector('.fighter-name')?.textContent || '').trim();
+          const href = (card.getAttribute('href') || '').trim();
+          const imgSrc = (card.querySelector('img')?.getAttribute('src') || '').trim();
+          const country = (card.dataset.country || '').trim().toLowerCase();
+          return {
+            name,
+            normalizedName: normalizeText(name),
+            href,
+            imgSrc,
+            country
+          };
+        }).filter(item => item.name && item.href);
       }
 
       function updateProfilesCount(count) {
@@ -1724,6 +1968,11 @@
         tabToggle.classList.remove('open');
         tabToggle.setAttribute('aria-expanded', 'false');
         tabArrow.textContent = '▾';
+      }
+
+      function closeSearchDropdown() {
+        searchResultsDropdown.classList.remove('open');
+        highlightedSearchIndex = -1;
       }
 
       function triggerGentleEffect(targetEl, pillEl) {
@@ -1837,9 +2086,81 @@
         updateProfilesCount(matchingCards.length);
       }
 
+      function renderSearchResults() {
+        const query = normalizeText(searchInput.value);
+        searchClearBtn.classList.toggle('visible', searchInput.value.length > 0);
+        highlightedSearchIndex = -1;
+
+        if (!query) {
+          searchResultsDropdown.innerHTML = '';
+          closeSearchDropdown();
+          return;
+        }
+
+        const battlers = getBattlersIndex();
+        const matches = battlers
+          .filter(item => item.normalizedName.includes(query))
+          .sort((a, b) => {
+            const aStarts = a.normalizedName.startsWith(query) ? 0 : 1;
+            const bStarts = b.normalizedName.startsWith(query) ? 0 : 1;
+            if (aStarts !== bStarts) return aStarts - bStarts;
+            return a.name.localeCompare(b.name, 'es', { sensitivity: 'base' });
+          });
+
+        searchResultsDropdown.innerHTML = '';
+
+        if (matches.length === 0) {
+          const emptyEl = document.createElement('div');
+          emptyEl.className = 'search-empty-state';
+          emptyEl.textContent = 'No se encontró ningún battler';
+          searchResultsDropdown.appendChild(emptyEl);
+          searchResultsDropdown.classList.add('open');
+          return;
+        }
+
+        matches.forEach(item => {
+          const link = document.createElement('a');
+          link.href = item.href;
+          link.className = 'search-result-item';
+          link.setAttribute('role', 'option');
+
+          const countryInfo = COUNTRY_CATALOG[item.country];
+          const flagMark = countryInfo ? countryInfo.flag : '🏳️';
+
+          link.innerHTML = `
+            <span class="search-result-left">
+              <img class="search-result-thumb" src="${item.imgSrc}" alt="${item.name}">
+              <span class="search-result-name">${item.name}</span>
+            </span>
+            <span class="search-result-country" aria-hidden="true">${flagMark}</span>
+          `;
+
+          link.addEventListener('click', () => {
+            closeSearchDropdown();
+            closeDrawer();
+          });
+
+          searchResultsDropdown.appendChild(link);
+        });
+
+        searchResultsDropdown.classList.add('open');
+      }
+
+      function updateHighlightedSearchItem(items) {
+        items.forEach((el, idx) => {
+          el.classList.toggle('highlighted', idx === highlightedSearchIndex);
+          if (idx === highlightedSearchIndex) {
+            el.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      }
+
       function refreshCatalog() {
         renderCountryOptions();
         applyCountryFilter(activeCountry);
+        if (normalizeText(searchInput.value)) {
+          renderSearchResults();
+        }
       }
 
       if (backToTopBtn) {
@@ -1847,6 +2168,7 @@
           if (window.innerWidth <= 768) {
             e.preventDefault();
             closeDrawer();
+            closeSearchDropdown();
             const currentY = window.scrollY || window.pageYOffset || 0;
             window.scrollTo({ top: currentY, behavior: 'instant' });
             requestAnimationFrame(() => {
@@ -1857,28 +2179,86 @@
       }
 
       tabToggle.addEventListener('click', () => {
+        closeSearchDropdown();
         const isOpen = drawer.classList.toggle('open');
         tabToggle.classList.toggle('open', isOpen);
         tabToggle.setAttribute('aria-expanded', String(isOpen));
         tabArrow.textContent = isOpen ? '▴' : '▾';
       });
 
+      searchInput.addEventListener('input', () => {
+        closeDrawer();
+        renderSearchResults();
+      });
+
+      searchInput.addEventListener('focus', () => {
+        closeDrawer();
+        if (normalizeText(searchInput.value)) {
+          renderSearchResults();
+        }
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        const items = Array.from(searchResultsDropdown.querySelectorAll('.search-result-item'));
+        if (!searchResultsDropdown.classList.contains('open') || items.length === 0) {
+          if (e.key === 'Enter' && normalizeText(searchInput.value)) {
+            renderSearchResults();
+          }
+          return;
+        }
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          highlightedSearchIndex = (highlightedSearchIndex + 1) % items.length;
+          updateHighlightedSearchItem(items);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          highlightedSearchIndex = (highlightedSearchIndex - 1 + items.length) % items.length;
+          updateHighlightedSearchItem(items);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const targetItem = items[highlightedSearchIndex >= 0 ? highlightedSearchIndex : 0];
+          if (targetItem) {
+            window.location.href = targetItem.href;
+          }
+        }
+      });
+
+      searchSubmitBtn.addEventListener('click', () => {
+        searchInput.focus();
+        renderSearchResults();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        searchResultsDropdown.innerHTML = '';
+        closeSearchDropdown();
+        searchInput.focus();
+      });
+
       document.addEventListener('pointerdown', (e) => {
-        if (!drawer.classList.contains('open')) return;
-        if (!countriesFilterWrapper || !countriesFilterWrapper.contains(e.target)) {
+        if (drawer.classList.contains('open') && (!countriesFilterWrapper || !countriesFilterWrapper.contains(e.target))) {
           closeDrawer();
+        }
+        if (searchResultsDropdown.classList.contains('open') && (!searchWrapper || !searchWrapper.contains(e.target))) {
+          closeSearchDropdown();
         }
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && drawer.classList.contains('open')) {
-          closeDrawer();
+        if (e.key === 'Escape') {
+          if (drawer.classList.contains('open')) closeDrawer();
+          if (searchResultsDropdown.classList.contains('open')) closeSearchDropdown();
         }
       });
 
       const observer = new MutationObserver(() => {
         if (!activeCountry) {
           updateProfilesCount();
+        }
+        if (normalizeText(searchInput.value)) {
+          renderSearchResults();
         }
       });
       observer.observe(alphabeticalWrapper, { childList: true, subtree: true });
