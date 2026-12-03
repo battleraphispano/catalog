@@ -47,14 +47,18 @@
       line-height: 1.5;
     }
 
-    /* Header / Hero Section con la portada de fondo */
+    /* Header / Hero Section con la portada de fondo y degradado dinámico */
     .hero-banner {
       position: relative;
-      background: linear-gradient(rgba(10, 10, 10, 0.80), rgba(10, 10, 10, 0.90)), url('portada.JPG');
+      background:
+        radial-gradient(circle at 55% 42%, rgba(255, 255, 0, 0.09) 0%, rgba(10, 10, 10, 0.72) 48%, rgba(10, 10, 10, 0.95) 100%),
+        linear-gradient(180deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.92) 100%),
+        url('portada.JPG');
       background-size: cover;
       background-position: center;
       border-bottom: 2px solid var(--primary-yellow);
-      padding: 3.5rem 1.5rem 1.5rem 1.5rem;
+      padding: 3.75rem 1.5rem 1.65rem 1.5rem;
+      overflow: hidden;
     }
 
     .container {
@@ -64,18 +68,18 @@
 
     .header-content {
       display: flex;
-      gap: 2rem;
+      gap: 2.15rem;
       align-items: center;
     }
 
     .cover-art {
-      width: 140px;
-      height: 140px;
+      width: 146px;
+      height: 146px;
       border-radius: 6px;
-      box-shadow: 0 10px 25px rgba(255, 255, 0, 0.12);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 255, 0, 0.16);
       flex-shrink: 0;
       overflow: hidden;
-      border: 1px solid var(--border-color);
+      border: 1px solid rgba(255, 255, 0, 0.34);
     }
 
     .cover-art img {
@@ -85,23 +89,25 @@
       display: block;
     }
 
-    /* Subrayado editorial amarillo sutil bajo "Battle Rap Hispano" */
+    /* Título principal reforzado con marco tipográfico y resplandor amarillo */
     .meta-info h1 {
-      font-size: 2.45rem;
-      font-weight: 800;
+      font-size: 2.7rem;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.85rem;
-      line-height: 1.12;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      letter-spacing: -0.6px;
+      margin-bottom: 0.9rem;
+      line-height: 1.08;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.92);
     }
 
     .meta-info h1 .brand-highlight {
       display: inline-block;
       color: var(--primary-yellow);
-      padding-bottom: 0.16rem;
-      border-bottom: 2px solid rgba(255, 255, 0, 0.72);
-      box-shadow: 0 4px 18px -6px rgba(255, 255, 0, 0.28);
+      font-weight: 900;
+      padding-bottom: 0.18rem;
+      border-bottom: 2px solid rgba(255, 255, 0, 0.85);
+      text-shadow: 0 0 28px rgba(255, 255, 0, 0.26), 0 3px 12px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 6px 20px -6px rgba(255, 255, 0, 0.34);
     }
 
     .header-bottom-bar {
@@ -706,12 +712,21 @@
 
     /* Responsive General */
     @media (max-width: 900px) {
+      .hero-banner {
+        padding: 3.1rem 1.25rem 1.4rem 1.25rem;
+      }
       .header-content {
         flex-direction: column;
         text-align: center;
+        gap: 1.35rem;
+      }
+      .cover-art {
+        width: 128px;
+        height: 128px;
       }
       .meta-info h1 {
-        font-size: 2.05rem;
+        font-size: 2.25rem;
+        line-height: 1.08;
       }
       .header-bottom-bar {
         flex-direction: column;
