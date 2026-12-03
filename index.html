@@ -166,7 +166,6 @@
       fill: currentColor;
     }
 
-    /* MEJORA 3: Números tabulares alineados en las estadísticas */
     .stats-bar {
       display: flex;
       gap: 0.8rem;
@@ -529,7 +528,6 @@
       animation: fadeInCatalog 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* MEJORA 4: Índice Alfabético compacto y limpio */
     .alphabet-nav-compact {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -685,7 +683,6 @@
       position: relative;
     }
 
-    /* MEJORA 1: Encuadre vertical inteligente hacia el rostro */
     .fighter-img-container img {
       width: 100%;
       height: 100%;
@@ -700,28 +697,14 @@
       filter: grayscale(0%) brightness(1.08) contrast(1.05);
     }
 
-    /* MEJORA 2: Micro-etiqueta discreta de país en la esquina superior derecha */
-    .fighter-badge-country {
-      position: absolute;
-      top: 0.45rem;
-      right: 0.45rem;
-      background: rgba(10, 10, 10, 0.78);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 3px;
-      padding: 0.15rem 0.3rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      z-index: 2;
-      pointer-events: none;
-    }
-
     .fighter-info {
       padding: 1.1rem 1rem;
       background-color: var(--card-dark);
       border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .fighter-name {
@@ -731,13 +714,47 @@
       color: var(--text-light);
       letter-spacing: 0.5px;
       display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .fighter-card:hover .fighter-name {
       color: var(--primary-yellow);
     }
 
-    /* MEJORA 5: Footer minimalista de cierre */
+    /* Bandera en blanco y negro en la esquina inferior derecha junto al nombre */
+    .fighter-badge-country {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+      padding: 0.14rem 0.24rem;
+      border-radius: 3px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.85;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .fighter-badge-country img {
+      width: 18px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 1.5px;
+      display: block;
+      filter: grayscale(100%);
+    }
+
+    .fighter-card:hover .fighter-badge-country {
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Footer minimalista de cierre */
     .site-footer {
       border-top: 1px solid var(--border-color);
       padding: 2rem 1.5rem;
@@ -907,17 +924,15 @@
         transition: transform 0.32s ease, filter 0.32s ease;
       }
 
-      .fighter-badge-country {
-        top: 0.1rem;
-        right: 0.1rem;
-        padding: 0.1rem 0.2rem;
-      }
-
       .fighter-info {
         background-color: transparent;
         border-top: none;
         padding: 0.35rem 0 0 0;
         width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
       }
 
       .fighter-name {
@@ -926,8 +941,19 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        width: 100%;
-        padding: 0 2px;
+        max-width: calc(100% - 22px);
+        padding: 0;
+      }
+
+      .fighter-badge-country {
+        padding: 0.08rem 0.14rem;
+        background-color: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .fighter-badge-country img {
+        width: 13px;
+        height: 9px;
       }
 
       /* Ajuste del botón flotante para dispositivos móviles (reducido un 10%) */
@@ -2004,7 +2030,7 @@
     </section>
   </main>
 
-  <!-- MEJORA 5: Footer minimalista de cierre -->
+  <!-- Footer minimalista de cierre -->
   <footer class="site-footer">
     <div class="container">
       <span><strong>Battle Rap Hispano</strong> &copy; Archivo Oficial de Batallas</span>
@@ -2124,20 +2150,29 @@
         return `<span class="country-flag" aria-hidden="true"><img class="country-flag-img" src="https://flagcdn.com/w40/${code}.png" alt="${info.name}"></span>`;
       }
 
-      /* MEJORA 2: Inyectar micro-etiquetas de banderas en las tarjetas dinámicamente */
+      function getGrayscaleCardFlagHTML(code, name) {
+        const info = COUNTRY_CATALOG[code] || { name: name || code.toUpperCase(), flag: '🏳️' };
+        if (COUNTRY_CATALOG[code]) {
+          return `<img src="https://flagcdn.com/w40/${code}.png" alt="${info.name}" loading="lazy">`;
+        }
+        return `<span aria-hidden="true">${info.flag}</span>`;
+      }
+
+      /* Inyectar bandera en blanco y negro en la parte inferior derecha (junto al nombre) */
       function injectCountryBadges() {
         const cards = document.querySelectorAll('.fighter-card');
         cards.forEach(card => {
           if (card.querySelector('.fighter-badge-country')) return;
           const countryCode = (card.dataset.country || '').trim().toLowerCase();
           if (!countryCode) return;
-          const imgContainer = card.querySelector('.fighter-img-container');
-          if (!imgContainer) return;
+          const fighterInfo = card.querySelector('.fighter-info');
+          if (!fighterInfo) return;
           const info = COUNTRY_CATALOG[countryCode];
-          const badge = document.createElement('div');
+          const badge = document.createElement('span');
           badge.className = 'fighter-badge-country';
-          badge.innerHTML = getFlagHTML(countryCode, info ? info.name : '');
-          imgContainer.appendChild(badge);
+          badge.title = info ? info.name : countryCode.toUpperCase();
+          badge.innerHTML = getGrayscaleCardFlagHTML(countryCode, info ? info.name : '');
+          fighterInfo.appendChild(badge);
         });
       }
 
