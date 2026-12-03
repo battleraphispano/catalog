@@ -596,11 +596,23 @@
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 1.1rem;
-      border-bottom: 1px dashed var(--border-color);
-      padding-bottom: 0.35rem;
+      border-bottom: none;
+      padding-bottom: 0.45rem;
+      position: relative;
       display: flex;
       align-items: center;
       gap: 0.55rem;
+    }
+
+    .country-filtered-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 55%, transparent 100%);
+      pointer-events: none;
     }
 
     /* Letter Group Dividers */
@@ -614,8 +626,20 @@
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 1rem;
-      border-bottom: 1px dashed var(--border-color);
-      padding-bottom: 0.3rem;
+      border-bottom: none;
+      padding-bottom: 0.4rem;
+      position: relative;
+    }
+
+    .letter-group-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 55%, transparent 100%);
+      pointer-events: none;
     }
 
     /* Grid de Tarjetas (Escritorio) */
@@ -655,11 +679,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.32s ease, filter 0.32s ease;
     }
 
     .fighter-card:hover .fighter-img-container img {
-      transform: scale(1.05);
+      transform: scale(1.04);
+      filter: brightness(1.08) contrast(1.05);
     }
 
     .fighter-info {
@@ -814,6 +839,11 @@
         background-color: #1a1a1a;
         box-shadow: 0 4px 12px rgba(0,0,0,0.5);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .fighter-card:hover .fighter-img-container img {
+        transform: scale(1.04);
+        filter: brightness(1.08) contrast(1.05);
       }
 
       .fighter-card:active .fighter-img-container {
