@@ -85,7 +85,7 @@
       display: block;
     }
 
-    /* Opción 1: Subrayado editorial amarillo sutil bajo "Battle Rap Hispano" */
+    /* Subrayado editorial amarillo sutil bajo "Battle Rap Hispano" */
     .meta-info h1 {
       font-size: 2.45rem;
       font-weight: 800;
@@ -188,7 +188,7 @@
       gap: 0.5rem;
       width: 240px;
       position: relative;
-      z-index: 60;
+      z-index: 150;
     }
 
     .countries-tabs-row {
@@ -241,7 +241,7 @@
       top: calc(100% + 0.45rem);
       left: 0;
       width: 100%;
-      z-index: 100;
+      z-index: 200;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
@@ -249,7 +249,7 @@
       background-color: var(--card-dark);
       border: 1px solid transparent;
       border-radius: 6px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85);
       max-height: 0;
       opacity: 0;
       overflow: hidden;
@@ -475,7 +475,9 @@
     }
 
     .search-result-country {
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
@@ -722,6 +724,7 @@
         width: 100%;
         max-width: 320px;
         align-items: center;
+        z-index: 150;
       }
       .countries-tabs-row {
         justify-content: center;
@@ -735,6 +738,7 @@
         margin-left: 0;
         flex-direction: column;
         align-items: center;
+        z-index: 60;
       }
       .battler-search-wrapper {
         width: 100%;
@@ -2125,14 +2129,13 @@
           link.setAttribute('role', 'option');
 
           const countryInfo = COUNTRY_CATALOG[item.country];
-          const flagMark = countryInfo ? countryInfo.flag : '🏳️';
 
           link.innerHTML = `
             <span class="search-result-left">
               <img class="search-result-thumb" src="${item.imgSrc}" alt="${item.name}">
               <span class="search-result-name">${item.name}</span>
             </span>
-            <span class="search-result-country" aria-hidden="true">${flagMark}</span>
+            <span class="search-result-country">${getFlagHTML(item.country, countryInfo ? countryInfo.name : '')}</span>
           `;
 
           link.addEventListener('click', () => {
