@@ -6,14 +6,14 @@
   <title>Catálogo de batallas de Gustavo Ramos | Rap Battle Database</title>
   
   <!-- Favicon para la pestaña de la PC -->
-  <link rel="icon" type="image/png" href="battleraphispano.png">
+  <link rel="icon" type="image/png" href="../battleraphispano.png">
   
   <!-- Enlaces para la PWA -->
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#ffff00">
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js')
+      navigator.serviceWorker.register('../sw.js')
         .then(() => console.log("Service Worker registrado con éxito"))
         .catch((error) => console.log("Fallo al registrar el Service Worker", error));
     }
@@ -286,7 +286,19 @@
       align-items: center;
     }
 
-    /* Etiqueta "Ver en YouTube" (PC) */
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background-color: #222;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Etiqueta "Ver en YouTube" / enlace de video (PC) */
     .badge-youtube {
       font-size: 0.75rem;
       font-weight: 700;
@@ -316,26 +328,17 @@
       background-color: #1a1a1a;
     }
 
+    .badge-youtube:hover svg {
+      fill: #ff0000;
+    }
+
     .badge-youtube:active {
       transform: scale(0.93);
       border-color: var(--border-color);
       background-color: #1a1a1a;
     }
 
-    /* Etiqueta "Sin video" */
-    .badge-no-video {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      background-color: #222;
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
-    }
-
-    /* Etiqueta "Batalla virtual" (Punto LED) */
+    /* Etiqueta "Batalla virtual" (Sin recuadro, solo texto con punto LED) */
     .badge-virtual {
       font-size: 0.47rem;
       font-weight: 700;
@@ -360,7 +363,7 @@
       box-shadow: 0 0 4px var(--primary-yellow);
     }
 
-    /* Sidebar posicionado más abajo */
+    /* Sidebar posicionado alineado */
     aside {
       margin-top: 10rem;
     }
@@ -460,7 +463,11 @@
         width: 3.8px;
         height: 3.8px;
       }
-      .badge-no-video, .badge-youtube {
+      .badge {
+        font-size: 0.55rem;
+        padding: 0.05rem 0.2rem;
+      }
+      .badge-youtube {
         font-size: 0.55rem;
         padding: 0.05rem 0.2rem;
       }
@@ -469,6 +476,7 @@
         height: 10px;
       }
       
+      /* Desactiva totalmente cualquier cambio de color o borde en la tarjeta en móvil */
       .battle-card {
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
@@ -477,6 +485,12 @@
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
       }
+      .battle-card:active {
+        border-color: var(--border-color) !important;
+        background-color: var(--card-dark) !important;
+      }
+
+      /* Efecto táctil en el botón "Ver en YouTube" para móvil */
       .badge-youtube:active {
         transform: scale(0.88);
         background-color: #0d0d0d;
@@ -488,7 +502,7 @@
 <body>
 
   <!-- Botón flotante superior izquierdo para móviles -->
-  <a href="./" class="mobile-back-float" title="Volver al catálogo">
+  <a href="../" class="mobile-back-float" title="Volver al catálogo">
     <svg viewBox="0 0 24 24">
       <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
     </svg>
@@ -559,7 +573,7 @@
             <span class="battle-date">24/02/2023*</span>
           </div>
           <div class="badge-container">
-            <span class="badge badge-virtual">Batalla virtual</span>
+            <span class="badge-virtual">Batalla virtual</span>
             <a href="https://www.youtube.com/watch?v=jleyHxErDxo&t=300s" target="_blank" rel="noopener noreferrer" class="badge-youtube">
               <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               Ver en YouTube
@@ -645,28 +659,28 @@
           </a>
         </div>
 
-        <!-- 2026 -->
-        <h2 class="year-group-title">2026</h2>
-
         <!-- #8 -->
         <div class="battle-card">
           <div class="battle-info">
-            <span class="battle-title">#8. Gustavo Ramos vs. Nefi</span>
-            <span class="battle-date">29/03/2026</span>
+            <span class="battle-title">#8. Gustavo Ramos vs. Barba Roja</span>
+            <span class="battle-date">23/11/2025</span>
           </div>
-          <a href="https://www.youtube.com/watch?v=MZfuFSQiPm8" target="_blank" rel="noopener noreferrer" class="badge-youtube">
+          <a href="https://www.youtube.com/watch?v=9ynJEuGBDiI&t=449s" target="_blank" rel="noopener noreferrer" class="badge-youtube">
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             Ver en YouTube
           </a>
         </div>
 
+        <!-- 2026 -->
+        <h2 class="year-group-title">2026</h2>
+
         <!-- #9 -->
         <div class="battle-card">
           <div class="battle-info">
-            <span class="battle-title">#9. Gustavo Ramos vs. Barba Roja</span>
-            <span class="battle-date">23/11/2026</span>
+            <span class="battle-title">#9. Gustavo Ramos vs. Nefi</span>
+            <span class="battle-date">29/03/2026</span>
           </div>
-          <a href="https://www.youtube.com/watch?v=9ynJEuGBDiI&t=449s" target="_blank" rel="noopener noreferrer" class="badge-youtube">
+          <a href="https://www.youtube.com/watch?v=MZfuFSQiPm8" target="_blank" rel="noopener noreferrer" class="badge-youtube">
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             Ver en YouTube
           </a>
@@ -678,7 +692,10 @@
             <span class="battle-title">#10. Gustavo Ramos vs. Cill</span>
             <span class="battle-date">25/10/2026</span>
           </div>
-          <span class="badge-no-video">Sin video</span>
+          <a href="https://www.youtube.com/watch?v=dzZmDKvtxEw" target="_blank" rel="noopener noreferrer" class="badge-youtube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Ver en YouTube
+          </a>
         </div>
 
       </div>
@@ -696,7 +713,7 @@
       </div>
 
       <div class="back-nav">
-        <a href="./" class="back-btn">&larr; Volver al catálogo</a>
+        <a href="../" class="back-btn">Volver al catálogo</a>
       </div>
     </aside>
 
