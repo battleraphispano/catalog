@@ -702,7 +702,7 @@
       background-color: var(--card-dark);
       border-top: 1px solid var(--border-color);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
     }
@@ -724,20 +724,19 @@
       color: var(--primary-yellow);
     }
 
-    /* Bandera en blanco y negro en la esquina inferior derecha junto al nombre */
+    /* Bandera en blanco y negro sin fondo ni recuadro */
     .fighter-badge-country {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       line-height: 1;
-      padding: 0.14rem 0.24rem;
-      border-radius: 3px;
-      background-color: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: transparent;
+      border: none;
+      padding: 0;
       filter: grayscale(100%) contrast(1.05);
       opacity: 0.85;
-      transition: opacity 0.2s ease, border-color 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
     .fighter-badge-country img {
@@ -751,7 +750,6 @@
 
     .fighter-card:hover .fighter-badge-country {
       opacity: 1;
-      border-color: rgba(255, 255, 255, 0.22);
     }
 
     /* Footer minimalista de cierre */
@@ -941,14 +939,14 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: calc(100% - 22px);
+        max-width: calc(100% - 20px);
         padding: 0;
       }
 
       .fighter-badge-country {
-        padding: 0.08rem 0.14rem;
-        background-color: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.1);
+        background: transparent;
+        border: none;
+        padding: 0;
       }
 
       .fighter-badge-country img {
@@ -2158,7 +2156,6 @@
         return `<span aria-hidden="true">${info.flag}</span>`;
       }
 
-      /* Inyectar bandera en blanco y negro en la parte inferior derecha (junto al nombre) */
       function injectCountryBadges() {
         const cards = document.querySelectorAll('.fighter-card');
         cards.forEach(card => {
