@@ -674,7 +674,7 @@
           <h1>Catálogo de <span>Battle Rap Hispano</span></h1>
           <div class="header-bottom-bar">
             <div class="stats-bar">
-              <span><strong id="profiles-count">86</strong> Perfiles</span>
+              <span><strong id="profiles-count">0</strong> Perfiles</span>
               <span><strong>A - Z</strong> Alfabético</span>
             </div>
             <div class="author-container">
@@ -770,7 +770,7 @@
                 <span class="fighter-name">Aczino</span>
               </div>
             </a>
-                        <a href="aixa" class="fighter-card" data-country="ar">
+            <a href="aixa" class="fighter-card" data-country="ar">
               <div class="fighter-img-container">
                 <img src="aixa.webp" alt="Aixa">
               </div>
@@ -928,7 +928,7 @@
                 <span class="fighter-name">Chili Parker</span>
               </div>
             </a>
-                        <a href="claudio-bastardo" class="fighter-card" data-country="cl">
+            <a href="claudio-bastardo" class="fighter-card" data-country="cl">
               <div class="fighter-img-container">
                 <img src="claudio-bastardo.webp" alt="Claudio Bastardo">
               </div>
@@ -1633,7 +1633,6 @@
       const tabArrow = document.getElementById('countries-arrow');
       const drawer = document.getElementById('country-pills-drawer');
       const alphabetNav = document.getElementById('alphabet-nav');
-      const fighterCards = document.querySelectorAll('#alphabetical-groups-wrapper .fighter-card');
       const alphabeticalWrapper = document.getElementById('alphabetical-groups-wrapper');
       const countryFilteredView = document.getElementById('country-filtered-view');
       const countryFilteredHeader = document.getElementById('country-filtered-header');
@@ -1642,6 +1641,16 @@
       const backToTopBtn = document.querySelector('.back-to-top-btn');
 
       let activeCountry = null;
+
+      function getAllFighterCards() {
+        return Array.from(alphabeticalWrapper.querySelectorAll('.fighter-card'));
+      }
+
+      function updateProfilesCount(count) {
+        if (!profilesCountEl) return;
+        const total = typeof count === 'number' ? count : getAllFighterCards().length;
+        profilesCountEl.textContent = String(total);
+      }
 
       function supportsFlagEmojis() {
         const canvas = document.createElement('canvas');
@@ -1701,7 +1710,7 @@
 
       function getActiveCountriesFromCards() {
         const codes = new Set();
-        fighterCards.forEach(card => {
+        getAllFighterCards().forEach(card => {
           const code = (card.dataset.country || '').trim().toLowerCase();
           if (code) codes.add(code);
         });
@@ -1759,16 +1768,18 @@
           }
         });
 
+        const allCards = getAllFighterCards();
+
         if (!countryCode) {
           countryFilteredView.classList.remove('active');
           countryFilteredGrid.innerHTML = '';
           alphabeticalWrapper.style.display = '';
           alphabetNav.style.display = '';
-          profilesCountEl.textContent = fighterCards.length;
+          updateProfilesCount(allCards.length);
           return;
         }
 
-        const matchingCards = Array.from(fighterCards).filter(card => {
+        const matchingCards = allCards.filter(card => {
           const cardCountry = (card.dataset.country || '').trim().toLowerCase();
           return cardCountry === countryCode;
         });
@@ -1790,7 +1801,12 @@
         alphabeticalWrapper.style.display = 'none';
         alphabetNav.style.display = 'none';
         countryFilteredView.classList.add('active');
-        profilesCountEl.textContent = matchingCards.length;
+        updateProfilesCount(matchingCards.length);
+      }
+
+      function refreshCatalog() {
+        renderCountryOptions();
+        applyCountryFilter(activeCountry);
       }
 
       if (backToTopBtn) {
@@ -1814,7 +1830,15 @@
         tabArrow.textContent = isOpen ? '▴' : '▾';
       });
 
-      renderCountryOptions();
+      const observer = new MutationObserver(() => {
+        if (!activeCountry) {
+          updateProfilesCount();
+        }
+      });
+      observer.observe(alphabeticalWrapper, { childList: true, subtree: true });
+
+      window.refreshCatalog = refreshCatalog;
+      refreshCatalog();
     })();
   </script>
 
