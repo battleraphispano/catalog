@@ -1629,6 +1629,7 @@
         ve: { name: 'Venezuela', flag: '🇻🇪' }
       };
 
+      const countriesFilterWrapper = document.querySelector('.countries-filter-wrapper');
       const tabToggle = document.getElementById('countries-tab-toggle');
       const tabArrow = document.getElementById('countries-arrow');
       const drawer = document.getElementById('country-pills-drawer');
@@ -1828,6 +1829,19 @@
         tabToggle.classList.toggle('open', isOpen);
         tabToggle.setAttribute('aria-expanded', String(isOpen));
         tabArrow.textContent = isOpen ? '▴' : '▾';
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!drawer.classList.contains('open')) return;
+        if (!countriesFilterWrapper || !countriesFilterWrapper.contains(e.target)) {
+          closeDrawer();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          closeDrawer();
+        }
       });
 
       const observer = new MutationObserver(() => {
