@@ -85,7 +85,7 @@
       display: block;
     }
 
-    /* Opción 1: Escala en Dos Líneas (Bloque Protagonista) */
+    /* Opción 1: Escala en Dos Líneas (Bloque Protagonista sin recuadro) */
     .meta-info h1 {
       display: flex;
       flex-direction: column;
@@ -107,14 +107,17 @@
     .meta-info h1 .brand-highlight {
       display: inline-block;
       width: fit-content;
-      font-size: 3.2rem;
+      font-size: 3.55rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       line-height: 1.05;
       color: var(--primary-yellow);
-      padding-bottom: 0.2rem;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding-bottom: 0.18rem;
       border-bottom: 3px solid rgba(255, 255, 0, 0.85);
-      box-shadow: 0 4px 20px -4px rgba(255, 255, 0, 0.35);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
     }
 
     .header-bottom-bar {
@@ -158,13 +161,13 @@
 
     .stats-bar {
       display: flex;
-      gap: 1.5rem;
-      font-size: 0.85rem;
+      gap: 1rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: var(--text-muted);
       background: rgba(0, 0, 0, 0.6);
-      padding: 0.6rem 1rem;
+      padding: 0.42rem 0.75rem;
       border-radius: 4px;
       border: 1px solid var(--border-color);
     }
@@ -192,6 +195,12 @@
       margin-left: auto;
       position: relative;
       z-index: 60;
+    }
+
+    .alphabet-author-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
     }
 
     /* Pestaña "Países" elegante y lista desplegable vertical */
@@ -730,7 +739,7 @@
         font-size: 0.9rem;
       }
       .meta-info h1 .brand-highlight {
-        font-size: 2.4rem;
+        font-size: 2.65rem;
       }
       .header-bottom-bar {
         flex-direction: column;
@@ -762,6 +771,11 @@
       .battler-search-wrapper {
         width: 100%;
         max-width: 320px;
+      }
+      .alphabet-author-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.55rem;
       }
       .alphabet-nav-compact {
         margin-left: 0;
@@ -892,14 +906,6 @@
               <span><strong id="profiles-count">0</strong> Perfiles</span>
               <span><strong>A - Z</strong> Alfabético</span>
             </div>
-            <div class="author-container">
-              <span class="author-tag">Por: Isma Rodríguez</span>
-              <a href="https://instagram.com/eezyli/" target="_blank" rel="noopener noreferrer" class="instagram-link" title="Instagram de Isma Rodríguez">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -943,33 +949,44 @@
         <div id="battler-search-results" class="search-results-dropdown" role="listbox" aria-label="Resultados de búsqueda de battlers"></div>
       </div>
 
-      <div id="alphabet-nav" class="alphabet-nav-compact">
-        <a href="#letter-A" class="letter-btn active">A</a>
-        <a href="#letter-B" class="letter-btn active">B</a>
-        <a href="#letter-C" class="letter-btn active">C</a>
-        <a href="#letter-D" class="letter-btn active">D</a>
-        <a href="#letter-E" class="letter-btn active">E</a>
-        <a href="#letter-F" class="letter-btn active">F</a>
-        <a href="#letter-G" class="letter-btn active">G</a>
-        <a href="#letter-H" class="letter-btn active">H</a>
-        <a href="#letter-I" class="letter-btn active">I</a>
-        <a href="#letter-J" class="letter-btn active">J</a>
-        <a href="#letter-K" class="letter-btn active">K</a>
-        <a href="#letter-L" class="letter-btn active">L</a>
-        <a href="#letter-M" class="letter-btn active">M</a>
-        <a href="#letter-N" class="letter-btn active">N</a>
-        <a href="#letter-O" class="letter-btn active">O</a>
-        <a href="#letter-P" class="letter-btn active">P</a>
-        <a href="#letter-Q" class="letter-btn active">Q</a>
-        <a href="#letter-R" class="letter-btn active">R</a>
-        <a href="#letter-S" class="letter-btn active">S</a>
-        <a href="#letter-T" class="letter-btn active">T</a>
-        <a href="#letter-U" class="letter-btn disabled">U</a>
-        <a href="#letter-V" class="letter-btn disabled">V</a>
-        <a href="#letter-W" class="letter-btn disabled">W</a>
-        <a href="#letter-X" class="letter-btn active">X</a>
-        <a href="#letter-Y" class="letter-btn disabled">Y</a>
-        <a href="#letter-Z" class="letter-btn active">Z</a>
+      <div class="alphabet-author-row">
+        <div id="alphabet-nav" class="alphabet-nav-compact">
+          <a href="#letter-A" class="letter-btn active">A</a>
+          <a href="#letter-B" class="letter-btn active">B</a>
+          <a href="#letter-C" class="letter-btn active">C</a>
+          <a href="#letter-D" class="letter-btn active">D</a>
+          <a href="#letter-E" class="letter-btn active">E</a>
+          <a href="#letter-F" class="letter-btn active">F</a>
+          <a href="#letter-G" class="letter-btn active">G</a>
+          <a href="#letter-H" class="letter-btn active">H</a>
+          <a href="#letter-I" class="letter-btn active">I</a>
+          <a href="#letter-J" class="letter-btn active">J</a>
+          <a href="#letter-K" class="letter-btn active">K</a>
+          <a href="#letter-L" class="letter-btn active">L</a>
+          <a href="#letter-M" class="letter-btn active">M</a>
+          <a href="#letter-N" class="letter-btn active">N</a>
+          <a href="#letter-O" class="letter-btn active">O</a>
+          <a href="#letter-P" class="letter-btn active">P</a>
+          <a href="#letter-Q" class="letter-btn active">Q</a>
+          <a href="#letter-R" class="letter-btn active">R</a>
+          <a href="#letter-S" class="letter-btn active">S</a>
+          <a href="#letter-T" class="letter-btn active">T</a>
+          <a href="#letter-U" class="letter-btn disabled">U</a>
+          <a href="#letter-V" class="letter-btn disabled">V</a>
+          <a href="#letter-W" class="letter-btn disabled">W</a>
+          <a href="#letter-X" class="letter-btn active">X</a>
+          <a href="#letter-Y" class="letter-btn disabled">Y</a>
+          <a href="#letter-Z" class="letter-btn active">Z</a>
+        </div>
+
+        <div class="author-container">
+          <span class="author-tag">Por: Isma Rodríguez</span>
+          <a href="https://instagram.com/eezyli/" target="_blank" rel="noopener noreferrer" class="instagram-link" title="Instagram de Isma Rodríguez">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -981,7 +998,7 @@
         <span>Battlers:</span>
       </div>
 
-      <!-- Vista unida ordenada alfabéticamente cuando hay un país seleccionado -->
+      <!-- Vista unida ordenada alfabéticamente al filtrar por país -->
       <div id="country-filtered-view" class="country-filtered-view">
         <h2 id="country-filtered-header" class="country-filtered-header"></h2>
         <div id="country-filtered-grid" class="fighters-grid"></div>
