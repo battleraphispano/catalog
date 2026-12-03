@@ -679,12 +679,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
       transition: transform 0.32s ease, filter 0.32s ease;
     }
 
     .fighter-card:hover .fighter-img-container img {
       transform: scale(1.04);
-      filter: brightness(1.08) contrast(1.05);
+      filter: grayscale(0%) brightness(1.08) contrast(1.05);
     }
 
     .fighter-info {
@@ -843,7 +844,7 @@
 
       .fighter-card:hover .fighter-img-container img {
         transform: scale(1.04);
-        filter: brightness(1.08) contrast(1.05);
+        filter: grayscale(0%) brightness(1.08) contrast(1.05);
       }
 
       .fighter-card:active .fighter-img-container {
@@ -855,6 +856,8 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        filter: grayscale(20%) contrast(1.05);
+        transition: transform 0.32s ease, filter 0.32s ease;
       }
 
       .fighter-info {
