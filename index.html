@@ -90,7 +90,7 @@
       min-width: 0;
     }
 
-    /* Opción 1: Escala en Dos Líneas (Bloque Protagonista sin recuadro) */
+    /* Escala en Dos Líneas (Bloque Protagonista sin recuadro) */
     .meta-info h1 {
       display: flex;
       flex-direction: column;
@@ -166,6 +166,7 @@
       fill: currentColor;
     }
 
+    /* MEJORA 3: Números tabulares alineados en las estadísticas */
     .stats-bar {
       display: flex;
       gap: 0.8rem;
@@ -177,10 +178,12 @@
       padding: 0.34rem 0.6rem;
       border-radius: 4px;
       border: 1px solid var(--border-color);
+      font-variant-numeric: tabular-nums;
     }
 
     .stats-bar strong {
       color: var(--text-light);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Sub-header Navigation (Debajo de la línea amarilla) */
@@ -526,6 +529,7 @@
       animation: fadeInCatalog 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* MEJORA 4: Índice Alfabético compacto y limpio */
     .alphabet-nav-compact {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -550,7 +554,12 @@
       background: #1a1a1a;
       color: #555;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .letter-btn:hover:not(.disabled) {
+      color: var(--primary-yellow);
+      background: #222222;
     }
 
     .letter-btn.active {
@@ -659,6 +668,7 @@
       display: flex;
       flex-direction: column;
       transition: all 0.25s ease;
+      position: relative;
     }
 
     .fighter-card:hover {
@@ -675,10 +685,12 @@
       position: relative;
     }
 
+    /* MEJORA 1: Encuadre vertical inteligente hacia el rostro */
     .fighter-img-container img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 20%;
       filter: grayscale(20%) contrast(1.05);
       transition: transform 0.32s ease, filter 0.32s ease;
     }
@@ -686,6 +698,24 @@
     .fighter-card:hover .fighter-img-container img {
       transform: scale(1.04);
       filter: grayscale(0%) brightness(1.08) contrast(1.05);
+    }
+
+    /* MEJORA 2: Micro-etiqueta discreta de país en la esquina superior derecha */
+    .fighter-badge-country {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      background: rgba(10, 10, 10, 0.78);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      padding: 0.15rem 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .fighter-info {
@@ -705,6 +735,22 @@
 
     .fighter-card:hover .fighter-name {
       color: var(--primary-yellow);
+    }
+
+    /* MEJORA 5: Footer minimalista de cierre */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      background-color: #070707;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .site-footer strong {
+      color: var(--text-light);
     }
 
     /* Botón flotante "Volver al inicio" (Escritorio - Incrementado un 10%) */
@@ -856,8 +902,15 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: 50% 20%;
         filter: grayscale(20%) contrast(1.05);
         transition: transform 0.32s ease, filter 0.32s ease;
+      }
+
+      .fighter-badge-country {
+        top: 0.1rem;
+        right: 0.1rem;
+        padding: 0.1rem 0.2rem;
       }
 
       .fighter-info {
@@ -1878,7 +1931,8 @@
             </a>
           </div>
         </div>
-          <!-- GRUPO W -->
+
+        <!-- GRUPO W -->
         <div class="letter-group-container" id="letter-W">
           <h2 class="letter-group-title">W</h2>
           <div class="fighters-grid">
@@ -1907,7 +1961,8 @@
             </a>
           </div>
         </div>
-          <!-- GRUPO Y -->
+
+        <!-- GRUPO Y -->
         <div class="letter-group-container" id="letter-Y">
           <h2 class="letter-group-title">Y</h2>
           <div class="fighters-grid">
@@ -1948,6 +2003,13 @@
 
     </section>
   </main>
+
+  <!-- MEJORA 5: Footer minimalista de cierre -->
+  <footer class="site-footer">
+    <div class="container">
+      <span><strong>Battle Rap Hispano</strong> &copy; Archivo Oficial de Batallas</span>
+    </div>
+  </footer>
 
   <!-- Botón Flotante "Volver al inicio" -->
   <a href="#top-inicio" class="back-to-top-btn" title="Volver arriba">
@@ -2060,6 +2122,23 @@
           return `<span class="country-flag" aria-hidden="true">${info.flag}</span>`;
         }
         return `<span class="country-flag" aria-hidden="true"><img class="country-flag-img" src="https://flagcdn.com/w40/${code}.png" alt="${info.name}"></span>`;
+      }
+
+      /* MEJORA 2: Inyectar micro-etiquetas de banderas en las tarjetas dinámicamente */
+      function injectCountryBadges() {
+        const cards = document.querySelectorAll('.fighter-card');
+        cards.forEach(card => {
+          if (card.querySelector('.fighter-badge-country')) return;
+          const countryCode = (card.dataset.country || '').trim().toLowerCase();
+          if (!countryCode) return;
+          const imgContainer = card.querySelector('.fighter-img-container');
+          if (!imgContainer) return;
+          const info = COUNTRY_CATALOG[countryCode];
+          const badge = document.createElement('div');
+          badge.className = 'fighter-badge-country';
+          badge.innerHTML = getFlagHTML(countryCode, info ? info.name : '');
+          imgContainer.appendChild(badge);
+        });
       }
 
       function closeDrawer() {
@@ -2254,6 +2333,7 @@
       }
 
       function refreshCatalog() {
+        injectCountryBadges();
         renderCountryOptions();
         applyCountryFilter(activeCountry);
         if (normalizeText(searchInput.value)) {
@@ -2352,6 +2432,7 @@
       });
 
       const observer = new MutationObserver(() => {
+        injectCountryBadges();
         if (!activeCountry) {
           updateProfilesCount();
         }
