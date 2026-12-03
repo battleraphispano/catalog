@@ -47,18 +47,14 @@
       line-height: 1.5;
     }
 
-    /* Header / Hero Section con la portada de fondo y degradado dinámico */
+    /* Header / Hero Section con la portada de fondo */
     .hero-banner {
       position: relative;
-      background:
-        radial-gradient(circle at 55% 42%, rgba(255, 255, 0, 0.09) 0%, rgba(10, 10, 10, 0.72) 48%, rgba(10, 10, 10, 0.95) 100%),
-        linear-gradient(180deg, rgba(10, 10, 10, 0.76) 0%, rgba(10, 10, 10, 0.92) 100%),
-        url('portada.JPG');
+      background: linear-gradient(rgba(10, 10, 10, 0.80), rgba(10, 10, 10, 0.90)), url('portada.JPG');
       background-size: cover;
       background-position: center;
       border-bottom: 2px solid var(--primary-yellow);
-      padding: 3.75rem 1.5rem 1.65rem 1.5rem;
-      overflow: hidden;
+      padding: 3.5rem 1.5rem 1.5rem 1.5rem;
     }
 
     .container {
@@ -68,18 +64,18 @@
 
     .header-content {
       display: flex;
-      gap: 2.15rem;
+      gap: 2rem;
       align-items: center;
     }
 
     .cover-art {
-      width: 146px;
-      height: 146px;
+      width: 140px;
+      height: 140px;
       border-radius: 6px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 255, 0, 0.16);
+      box-shadow: 0 10px 25px rgba(255, 255, 0, 0.12);
       flex-shrink: 0;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 0, 0.34);
+      border: 1px solid var(--border-color);
     }
 
     .cover-art img {
@@ -89,25 +85,27 @@
       display: block;
     }
 
-    /* Título principal reforzado con marco tipográfico y resplandor amarillo */
+    /* Título principal con estilo "Impact / Rap League" */
     .meta-info h1 {
-      font-size: 2.7rem;
+      font-family: 'Impact', 'Bebas Neue', 'Arial Black', sans-serif;
+      font-size: 2.85rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: -0.6px;
-      margin-bottom: 0.9rem;
-      line-height: 1.08;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.92);
+      letter-spacing: 1.5px;
+      margin-bottom: 0.85rem;
+      line-height: 1.05;
+      color: var(--text-light);
+      text-shadow: 3px 3px 0px #000000, 0 4px 10px rgba(0, 0, 0, 0.85);
     }
 
     .meta-info h1 .brand-highlight {
       display: inline-block;
+      font-family: inherit;
       color: var(--primary-yellow);
-      font-weight: 900;
-      padding-bottom: 0.18rem;
-      border-bottom: 2px solid rgba(255, 255, 0, 0.85);
-      text-shadow: 0 0 28px rgba(255, 255, 0, 0.26), 0 3px 12px rgba(0, 0, 0, 0.9);
-      box-shadow: 0 6px 20px -6px rgba(255, 255, 0, 0.34);
+      padding-bottom: 0.16rem;
+      border-bottom: 3px solid rgba(255, 255, 0, 0.85);
+      text-shadow: 3px 3px 0px #000000, 0 0 15px rgba(255, 255, 0, 0.25);
+      box-shadow: 0 4px 18px -6px rgba(255, 255, 0, 0.28);
     }
 
     .header-bottom-bar {
@@ -712,21 +710,14 @@
 
     /* Responsive General */
     @media (max-width: 900px) {
-      .hero-banner {
-        padding: 3.1rem 1.25rem 1.4rem 1.25rem;
-      }
       .header-content {
         flex-direction: column;
         text-align: center;
-        gap: 1.35rem;
-      }
-      .cover-art {
-        width: 128px;
-        height: 128px;
       }
       .meta-info h1 {
-        font-size: 2.25rem;
-        line-height: 1.08;
+        font-size: 2.35rem;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 0px #000000, 0 3px 8px rgba(0, 0, 0, 0.85);
       }
       .header-bottom-bar {
         flex-direction: column;
