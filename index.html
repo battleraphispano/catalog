@@ -47,6 +47,34 @@
       line-height: 1.5;
     }
 
+    /* Ícono superior derecho solo en vista de PC */
+    .pc-top-right-icon {
+      display: none;
+    }
+
+    @media (min-width: 769px) {
+      .pc-top-right-icon {
+        position: fixed;
+        top: 1.15rem;
+        right: 1.5rem;
+        width: 44px;
+        height: 44px;
+        z-index: 1000;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+      }
+
+      .pc-top-right-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+    }
+
     /* Header / Hero Section con la portada de fondo */
     .hero-banner {
       position: relative;
@@ -998,6 +1026,11 @@
   <meta property="og:title" content="Battle Rap Hispano | Base de datos de batallas">
 </head>
 <body>
+
+  <!-- Ícono superior derecho solo para vista de PC -->
+  <div class="pc-top-right-icon" aria-hidden="true">
+    <img src="battleraphispanologo.webp" alt="" decoding="async">
+  </div>
 
   <!-- Header Banner -->
   <header class="hero-banner" id="top-inicio">
