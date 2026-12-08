@@ -84,10 +84,11 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .cover-art:hover {
+    .cover-art:hover,
+    .cover-art:active {
       transform: translateY(-3px);
-      border-color: rgba(255, 255, 0, 0.45);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65), 0 10px 28px rgba(255, 255, 0, 0.18);
+      border-color: rgba(255, 255, 0, 0.5);
+      box-shadow: 0 0 20px rgba(255, 255, 0, 0.2), 0 12px 28px rgba(0, 0, 0, 0.7);
     }
 
     .cover-art img {
@@ -254,13 +255,23 @@
 
     /* Year Group Title */
     .year-group-title {
+      position: relative;
       color: var(--primary-yellow);
       font-size: 1.3rem;
       font-weight: 800;
       text-transform: uppercase;
       margin: 1.5rem 0 0.5rem 0;
       padding-bottom: 0.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: none;
+    }
+
+    .year-group-title::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 0, 0.4), transparent);
+      margin-top: 0.25rem;
     }
 
     .year-group-title:first-of-type {
@@ -346,6 +357,7 @@
       background-color: #222;
       color: var(--text-light);
       border: 1px solid var(--border-color);
+      border-left: 2px solid transparent;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -364,12 +376,14 @@
     .badge-youtube:hover,
     .badge-youtube:focus-visible {
       border-color: var(--accent-gray);
+      border-left-color: #ff0000;
       background-color: #141414;
     }
 
     .badge-youtube:active {
       transform: scale(0.93);
       border-color: var(--border-color);
+      border-left-color: #ff0000;
       background-color: #0d0d0d;
     }
 
@@ -386,6 +400,7 @@
       background-color: #222;
       color: var(--text-light);
       border: 1px solid var(--border-color);
+      border-left: 2px solid transparent;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -404,12 +419,14 @@
     .badge-instagram:hover,
     .badge-instagram:focus-visible {
       border-color: var(--accent-gray);
+      border-left-color: #d6249f;
       background-color: #141414;
     }
 
     .badge-instagram:active {
       transform: scale(0.93);
       border-color: var(--border-color);
+      border-left-color: #d6249f;
       background-color: #0d0d0d;
     }
 
@@ -426,6 +443,7 @@
       background-color: #222;
       color: var(--text-light);
       border: 1px solid var(--border-color);
+      border-left: 2px solid transparent;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -444,12 +462,14 @@
     .badge-facebook:hover,
     .badge-facebook:focus-visible {
       border-color: var(--accent-gray);
+      border-left-color: #1877f2;
       background-color: #141414;
     }
 
     .badge-facebook:active {
       transform: scale(0.93);
       border-color: var(--border-color);
+      border-left-color: #1877f2;
       background-color: #0d0d0d;
     }
 
@@ -639,10 +659,23 @@
       }
 
       /* Efecto táctil en los botones para móvil */
-      .badge-youtube:active, .badge-instagram:active, .badge-facebook:active {
+      .badge-youtube:active {
         transform: scale(0.88);
         background-color: #141414;
         border-color: #333333;
+        border-left-color: #ff0000;
+      }
+      .badge-instagram:active {
+        transform: scale(0.88);
+        background-color: #141414;
+        border-color: #333333;
+        border-left-color: #d6249f;
+      }
+      .badge-facebook:active {
+        transform: scale(0.88);
+        background-color: #141414;
+        border-color: #333333;
+        border-left-color: #1877f2;
       }
     }
   </style>
