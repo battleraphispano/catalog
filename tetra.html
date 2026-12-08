@@ -46,9 +46,20 @@
 
     /* Header / Hero Section */
     .hero-banner {
+      position: relative;
       background: linear-gradient(180deg, #181818 0%, var(--bg-dark) 100%);
-      border-bottom: 2px solid var(--primary-yellow);
       padding: 3.5rem 1.5rem 2.5rem 1.5rem;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary-yellow), transparent);
+      box-shadow: 0 0 12px rgba(255, 255, 0, 0.25);
     }
 
     .container {
@@ -66,10 +77,17 @@
       width: 150px;
       height: 150px;
       border-radius: 6px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 10px 25px rgba(255, 255, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 10px 25px rgba(255, 255, 0, 0.12), 0 0 0 1px rgba(255, 255, 0, 0.08);
       flex-shrink: 0;
       overflow: hidden;
       border: 1px solid var(--border-color);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cover-art:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 0, 0.45);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65), 0 10px 28px rgba(255, 255, 0, 0.18);
     }
 
     .cover-art img {
@@ -146,9 +164,11 @@
 
     .battler-quote {
       font-size: 0.85rem;
-      color: var(--text-light);
+      color: #e5e5e5;
       font-style: italic;
       font-weight: bold;
+      border-left: 2px solid rgba(255, 255, 0, 0.55);
+      padding-left: 0.65rem;
     }
 
     .instagram-icon-btn {
@@ -269,6 +289,7 @@
     .battle-card:hover {
       border-color: var(--primary-yellow);
       background-color: var(--card-hover);
+      transform: translateX(3px);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
@@ -330,7 +351,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      transition: transform 0.1s ease, background-color 0.2s ease;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .badge-youtube svg {
@@ -341,8 +362,8 @@
     }
 
     .badge-youtube:hover {
-      border-color: var(--border-color);
-      background-color: #1a1a1a;
+      border-color: rgba(255, 0, 0, 0.55);
+      background-color: #262626;
     }
 
     .badge-youtube:active {
@@ -369,7 +390,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      transition: transform 0.1s ease, background-color 0.2s ease;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .badge-instagram svg {
@@ -380,8 +401,8 @@
     }
 
     .badge-instagram:hover {
-      border-color: var(--border-color);
-      background-color: #1a1a1a;
+      border-color: rgba(253, 89, 73, 0.55);
+      background-color: #262626;
     }
 
     .badge-instagram:active {
@@ -408,7 +429,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      transition: transform 0.1s ease, background-color 0.2s ease;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .badge-facebook svg {
@@ -419,8 +440,8 @@
     }
 
     .badge-facebook:hover {
-      border-color: var(--border-color);
-      background-color: #1a1a1a;
+      border-color: rgba(24, 119, 242, 0.55);
+      background-color: #262626;
     }
 
     .badge-facebook:active {
@@ -452,7 +473,7 @@
       font-size: 0.47rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       line-height: 1;
       padding: 0;
       background: none;
@@ -476,6 +497,12 @@
     /* Sidebar posicionado alineado */
     aside {
       margin-top: 10rem;
+    }
+
+    @media (max-width: 900px) and (min-width: 769px) {
+      aside {
+        margin-top: 4rem;
+      }
     }
 
     /* Navigation Button */
@@ -552,6 +579,10 @@
         flex-direction: column;
         align-items: center;
       }
+      .battler-quote {
+        border-left: none;
+        padding-left: 0;
+      }
       .mobile-back-float {
         display: flex;
       }
@@ -589,16 +620,19 @@
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
         box-shadow: none !important;
+        transform: none !important;
       }
       .battle-card:hover {
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
         box-shadow: none !important;
+        transform: none !important;
       }
       .battle-card:active {
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
         box-shadow: none !important;
+        transform: none !important;
       }
 
       /* Efecto táctil en los botones para móvil */
@@ -629,8 +663,8 @@
         <div class="meta-info">
           <h1><span>Tetra</span></h1>
           <div class="stats-bar">
-            <span><strong>33</strong> Batallas</span>
-            <span><strong>2021 - 2026</strong> Trayectoria</span>
+            <span><strong id="battle-count">33</strong> Batallas</span>
+            <span><strong id="trajectory-range">2021 - 2026</strong> Trayectoria</span>
           </div>
           <div class="header-sub-row">
             <div>
@@ -638,7 +672,7 @@
                 <img src="https://flagcdn.com/w20/mx.png" alt="México" style="width: 18px; height: auto; border-radius: 2px; display: inline-block; vertical-align: middle;"> <strong>San Luis Potosí, México</strong>
               </div>
               <div class="battler-quote">
-                "Barras tan criminales, que llaman al abogado pa' que las procese..."
+                “Barras tan criminales, que llaman al abogado pa' que las procese...”
               </div>
             </div>
             <!-- Enlace a Instagram con colores oficiales -->
@@ -668,7 +702,7 @@
     <section>
       <div class="section-title">
         <span>Historial de enfrentamientos:</span>
-        <span class="count">33 Batallas</span>
+        <span class="count" id="section-battle-count">33 Batallas</span>
       </div>
 
       <div class="catalog-list">
@@ -1167,6 +1201,47 @@
     </aside>
 
   </main>
+
+  <script>
+    (function updateCatalogStats() {
+      const catalogList = document.querySelector(".catalog-list");
+      const cards = catalogList ? Array.from(catalogList.querySelectorAll(".battle-card")) : [];
+      const totalBattles = cards.length;
+
+      const battleCountEl = document.getElementById("battle-count");
+      const sectionCountEl = document.getElementById("section-battle-count");
+      const trajectoryEl = document.getElementById("trajectory-range");
+
+      if (battleCountEl) battleCountEl.textContent = totalBattles;
+      if (sectionCountEl) {
+        sectionCountEl.textContent = `${totalBattles} ${totalBattles === 1 ? "Batalla" : "Batallas"}`;
+      }
+
+      const years = [];
+      cards.forEach((card) => {
+        const dateText = card.querySelector(".battle-date")?.textContent || "";
+        const match = dateText.match(/\b(19|20)\d{2}\b/);
+        if (match) {
+          years.push(Number(match[0]));
+        }
+      });
+
+      if (!years.length && catalogList) {
+        catalogList.querySelectorAll(".year-group-title").forEach((heading) => {
+          const match = heading.textContent.match(/\b(19|20)\d{2}\b/);
+          if (match) {
+            years.push(Number(match[0]));
+          }
+        });
+      }
+
+      if (trajectoryEl && years.length) {
+        const startYear = Math.min(...years);
+        const endYear = Math.max(...years);
+        trajectoryEl.textContent = startYear === endYear ? `${startYear}` : `${startYear} - ${endYear}`;
+      }
+    })();
+  </script>
 
 </body>
 </html>
