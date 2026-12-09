@@ -6,14 +6,14 @@
   <title>Catálogo de batallas de Denter | Rap Battle Database</title>
   
   <!-- Favicon para la pestaña de la PC -->
-  <link rel="icon" type="image/png" href="battleraphispano.png">
+  <link rel="icon" type="image/webp" href="../battleraphispano.webp">
   
   <!-- Enlaces para la PWA -->
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#ffff00">
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js')
+      navigator.serviceWorker.register('../sw.js')
         .then(() => console.log("Service Worker registrado con éxito"))
         .catch((error) => console.log("Fallo al registrar el Service Worker", error));
     }
@@ -46,9 +46,20 @@
 
     /* Header / Hero Section */
     .hero-banner {
+      position: relative;
       background: linear-gradient(180deg, #181818 0%, var(--bg-dark) 100%);
-      border-bottom: 2px solid var(--primary-yellow);
       padding: 3.5rem 1.5rem 2.5rem 1.5rem;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary-yellow), transparent);
+      box-shadow: 0 0 12px rgba(255, 255, 0, 0.25);
     }
 
     .container {
@@ -66,10 +77,18 @@
       width: 150px;
       height: 150px;
       border-radius: 6px;
-      box-shadow: 0 10px 25px rgba(255, 255, 0, 0.12);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 10px 25px rgba(255, 255, 0, 0.12), 0 0 0 1px rgba(255, 255, 0, 0.08);
       flex-shrink: 0;
       overflow: hidden;
       border: 1px solid var(--border-color);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cover-art:hover,
+    .cover-art:active {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 0, 0.5);
+      box-shadow: 0 0 20px rgba(255, 255, 0, 0.2), 0 12px 28px rgba(0, 0, 0, 0.7);
     }
 
     .cover-art img {
@@ -87,7 +106,7 @@
       font-size: 2.2rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
       margin-bottom: 0.8rem;
       line-height: 1.1;
     }
@@ -120,7 +139,13 @@
       justify-content: space-between;
       align-items: flex-end;
       width: 100%;
-      gap: 1rem;
+      gap: 1.2rem;
+    }
+
+    .header-sub-row > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
     .origin-location {
@@ -131,7 +156,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0;
     }
 
     .origin-location strong {
@@ -140,9 +165,11 @@
 
     .battler-quote {
       font-size: 0.85rem;
-      color: var(--text-light);
+      color: #e5e5e5;
       font-style: italic;
       font-weight: bold;
+      border-left: 2px solid rgba(255, 255, 0, 0.55);
+      padding-left: 0.65rem;
     }
 
     .instagram-icon-btn {
@@ -228,11 +255,23 @@
 
     /* Year Group Title */
     .year-group-title {
+      position: relative;
       color: var(--primary-yellow);
       font-size: 1.3rem;
       font-weight: 800;
       text-transform: uppercase;
       margin: 1.5rem 0 0.5rem 0;
+      padding-bottom: 0.25rem;
+      border-bottom: none;
+    }
+
+    .year-group-title::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 0, 0.4), transparent);
+      margin-top: 0.25rem;
     }
 
     .year-group-title:first-of-type {
@@ -261,6 +300,8 @@
     .battle-card:hover {
       border-color: var(--primary-yellow);
       background-color: var(--card-hover);
+      transform: translateX(3px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .battle-info {
@@ -286,22 +327,43 @@
       align-items: center;
     }
 
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      min-height: 22px;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background-color: #222;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     /* Etiqueta "Ver en YouTube" (PC) */
     .badge-youtube {
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      line-height: 1;
+      min-height: 22px;
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
       background-color: #222;
       color: var(--text-light);
       border: 1px solid var(--border-color);
+      border-left: 2px solid transparent;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.35rem;
-      transition: transform 0.1s ease, background-color 0.2s ease;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .badge-youtube svg {
@@ -311,19 +373,104 @@
       transition: fill 0.2s ease;
     }
 
-    .badge-youtube:hover {
-      border-color: var(--border-color);
-      background-color: #1a1a1a;
-    }
-
-    .badge-youtube:hover svg {
-      fill: #ff0000;
+    .badge-youtube:hover,
+    .badge-youtube:focus-visible {
+      border-color: var(--accent-gray);
+      border-left-color: #ff0000;
+      background-color: #141414;
     }
 
     .badge-youtube:active {
       transform: scale(0.93);
       border-color: var(--border-color);
-      background-color: #1a1a1a;
+      border-left-color: #ff0000;
+      background-color: #0d0d0d;
+    }
+
+    /* Etiqueta "Ver en Instagram" (PC) */
+    .badge-instagram {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      min-height: 22px;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background-color: #222;
+      color: var(--text-light);
+      border: 1px solid var(--border-color);
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .badge-instagram svg {
+      width: 12px;
+      height: 12px;
+      fill: #fd5949;
+      transition: fill 0.2s ease;
+    }
+
+    .badge-instagram:hover,
+    .badge-instagram:focus-visible {
+      border-color: var(--accent-gray);
+      border-left-color: #d6249f;
+      background-color: #141414;
+    }
+
+    .badge-instagram:active {
+      transform: scale(0.93);
+      border-color: var(--border-color);
+      border-left-color: #d6249f;
+      background-color: #0d0d0d;
+    }
+
+    /* Etiqueta "Ver en Facebook" (PC) */
+    .badge-facebook {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      min-height: 22px;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background-color: #222;
+      color: var(--text-light);
+      border: 1px solid var(--border-color);
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .badge-facebook svg {
+      width: 12px;
+      height: 12px;
+      fill: #1877f2;
+      transition: fill 0.2s ease;
+    }
+
+    .badge-facebook:hover,
+    .badge-facebook:focus-visible {
+      border-color: var(--accent-gray);
+      border-left-color: #1877f2;
+      background-color: #141414;
+    }
+
+    .badge-facebook:active {
+      transform: scale(0.93);
+      border-color: var(--border-color);
+      border-left-color: #1877f2;
+      background-color: #0d0d0d;
     }
 
     /* Etiqueta "Sin video" */
@@ -332,23 +479,29 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      line-height: 1;
+      min-height: 22px;
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
       background-color: #222;
       color: var(--text-muted);
       border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Etiqueta "Batalla virtual" (Punto LED) */
+    /* Etiqueta "Batalla virtual" (Sin recuadro, solo texto con punto LED) */
     .badge-virtual {
       font-size: 0.47rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.08em;
+      line-height: 1;
       padding: 0;
       background: none;
       border: none;
-      color: var(--text-light);
+      color: #d8d8d8;
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
@@ -367,6 +520,12 @@
     /* Sidebar posicionado alineado */
     aside {
       margin-top: 10rem;
+    }
+
+    @media (max-width: 900px) and (min-width: 769px) {
+      aside {
+        margin-top: 4rem;
+      }
     }
 
     /* Navigation Button */
@@ -443,6 +602,10 @@
         flex-direction: column;
         align-items: center;
       }
+      .battler-quote {
+        border-left: none;
+        padding-left: 0;
+      }
       .mobile-back-float {
         display: flex;
       }
@@ -464,32 +627,55 @@
         width: 3.8px;
         height: 3.8px;
       }
-      .badge-youtube, .badge-no-video {
+      .badge, .badge-no-video, .badge-youtube, .badge-instagram, .badge-facebook {
         font-size: 0.55rem;
+        line-height: 1;
+        min-height: 16px;
         padding: 0.05rem 0.2rem;
       }
-      .badge-youtube svg {
+      .badge-youtube svg, .badge-instagram svg, .badge-facebook svg {
         width: 10px;
         height: 10px;
       }
       
+      /* Desactiva totalmente cualquier cambio de color o borde en la tarjeta en móvil */
       .battle-card {
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
+        box-shadow: none !important;
+        transform: none !important;
       }
       .battle-card:hover {
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
+        box-shadow: none !important;
+        transform: none !important;
       }
       .battle-card:active {
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
+        box-shadow: none !important;
+        transform: none !important;
       }
 
+      /* Efecto táctil en los botones para móvil */
       .badge-youtube:active {
         transform: scale(0.88);
-        background-color: #0d0d0d;
+        background-color: #141414;
         border-color: #333333;
+        border-left-color: #ff0000;
+      }
+      .badge-instagram:active {
+        transform: scale(0.88);
+        background-color: #141414;
+        border-color: #333333;
+        border-left-color: #d6249f;
+      }
+      .badge-facebook:active {
+        transform: scale(0.88);
+        background-color: #141414;
+        border-color: #333333;
+        border-left-color: #1877f2;
       }
     }
   </style>
@@ -497,7 +683,7 @@
 <body>
 
   <!-- Botón flotante superior izquierdo para móviles -->
-  <a href="./" class="mobile-back-float" title="Volver al catálogo">
+  <a href="../" class="mobile-back-float" title="Volver al catálogo">
     <svg viewBox="0 0 24 24">
       <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
     </svg>
@@ -508,13 +694,13 @@
     <div class="container">
       <div class="header-content">
         <div class="cover-art">
-          <img src="denter.JPG" alt="Denter">
+          <img src="denter.webp" alt="Denter">
         </div>
         <div class="meta-info">
           <h1><span>Denter</span></h1>
           <div class="stats-bar">
-            <span><strong>26</strong> Batallas</span>
-            <span><strong>2014 - 2026</strong> Trayectoria</span>
+            <span><strong id="battle-count">26</strong> Batallas</span>
+            <span><strong id="trajectory-range">2014 - 2026</strong> Trayectoria</span>
           </div>
           <div class="header-sub-row">
             <div>
@@ -524,7 +710,7 @@
                 <strong>Los Ángeles, California</strong>
               </div>
               <div class="battler-quote">
-                "Denter, hermanos Mata, Velorio..."
+                “Denter, hermanos Mata, Velorio…”
               </div>
             </div>
             <!-- Enlace a Instagram con colores oficiales -->
@@ -555,7 +741,7 @@
     <section>
       <div class="section-title">
         <span>Historial de enfrentamientos en español:</span>
-        <span class="count">26 Batallas</span>
+        <span class="count" id="section-battle-count">26 Batallas</span>
       </div>
 
       <div class="catalog-list">
@@ -813,7 +999,7 @@
             <span class="battle-date">30/03/2020*</span>
           </div>
           <div class="badge-container">
-            <span class="badge badge-virtual">Batalla virtual</span>
+            <span class="badge-virtual">Batalla virtual</span>
             <a href="https://www.youtube.com/watch?v=fHVFxhRYpGk&t=10s" target="_blank" rel="noopener noreferrer" class="badge-youtube">
               <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               Ver en YouTube
@@ -828,7 +1014,7 @@
             <span class="battle-date">03/04/2020*</span>
           </div>
           <div class="badge-container">
-            <span class="badge badge-virtual">Batalla virtual</span>
+            <span class="badge-virtual">Batalla virtual</span>
             <a href="https://www.youtube.com/watch?v=nLXSojtIS1Q" target="_blank" rel="noopener noreferrer" class="badge-youtube">
               <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               Ver en YouTube
@@ -874,6 +1060,10 @@
             Ver en YouTube
           </a>
         </div>
+
+        <!-- 2024 -->
+        <h2 class="year-group-title">2024</h2>
+
         <!-- #25 -->
         <div class="battle-card">
           <div class="battle-info">
@@ -885,10 +1075,11 @@
             Ver en YouTube
           </a>
         </div>
-                <!-- 2026 -->
+
+        <!-- 2026 -->
         <h2 class="year-group-title">2026</h2>
         
-                <!-- #26 -->
+        <!-- #26 -->
         <div class="battle-card">
           <div class="battle-info">
             <span class="battle-title">#26. Denter vs. Big Soul</span>
@@ -915,11 +1106,52 @@
       </div>
 
       <div class="back-nav">
-        <a href="./" class="back-btn">Volver al catálogo</a>
+        <a href="../" class="back-btn">Volver al catálogo</a>
       </div>
     </aside>
 
   </main>
+
+  <script>
+    (function updateCatalogStats() {
+      const catalogList = document.querySelector(".catalog-list");
+      const cards = catalogList ? Array.from(catalogList.querySelectorAll(".battle-card")) : [];
+      const totalBattles = cards.length;
+
+      const battleCountEl = document.getElementById("battle-count");
+      const sectionCountEl = document.getElementById("section-battle-count");
+      const trajectoryEl = document.getElementById("trajectory-range");
+
+      if (battleCountEl) battleCountEl.textContent = totalBattles;
+      if (sectionCountEl) {
+        sectionCountEl.textContent = `${totalBattles} ${totalBattles === 1 ? "Batalla" : "Batallas"}`;
+      }
+
+      const years = [];
+      cards.forEach((card) => {
+        const dateText = card.querySelector(".battle-date")?.textContent || "";
+        const match = dateText.match(/\b(19|20)\d{2}\b/);
+        if (match) {
+          years.push(Number(match[0]));
+        }
+      });
+
+      if (!years.length && catalogList) {
+        catalogList.querySelectorAll(".year-group-title").forEach((heading) => {
+          const match = heading.textContent.match(/\b(19|20)\d{2}\b/);
+          if (match) {
+            years.push(Number(match[0]));
+          }
+        });
+      }
+
+      if (trajectoryEl && years.length) {
+        const startYear = Math.min(...years);
+        const endYear = Math.max(...years);
+        trajectoryEl.textContent = startYear === endYear ? `${startYear}` : `${startYear} - ${endYear}`;
+      }
+    })();
+  </script>
 
 </body>
 </html>
