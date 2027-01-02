@@ -639,18 +639,8 @@
       }
       
       /* Desactiva totalmente cualquier cambio de color o borde en la tarjeta en móvil */
-      .battle-card {
-        border-color: var(--border-color) !important;
-        background-color: var(--card-dark) !important;
-        box-shadow: none !important;
-        transform: none !important;
-      }
-      .battle-card:hover {
-        border-color: var(--border-color) !important;
-        background-color: var(--card-dark) !important;
-        box-shadow: none !important;
-        transform: none !important;
-      }
+      .battle-card,
+      .battle-card:hover,
       .battle-card:active {
         border-color: var(--border-color) !important;
         background-color: var(--card-dark) !important;
@@ -699,7 +689,7 @@
         <div class="meta-info">
           <h1><span>Aka Ele</span></h1>
           <div class="stats-bar">
-            <span><strong id="battle-count">13</strong> Batallas</span>
+            <span><strong id="battle-count">14</strong> Batallas</span>
             <span><strong id="trajectory-range">2018 - 2026</strong> Trayectoria</span>
           </div>
           <div class="header-sub-row">
@@ -738,7 +728,7 @@
     <section>
       <div class="section-title">
         <span>Historial de enfrentamientos:</span>
-        <span class="count" id="section-battle-count">13 Batallas</span>
+        <span class="count" id="section-battle-count">14 Batallas</span>
       </div>
 
       <div class="catalog-list">
@@ -807,7 +797,7 @@
             <span class="battle-date">20/01/2021*</span>
           </div>
           <div class="badge-container">
-            <span class="badge badge-virtual">Batalla virtual</span>
+            <span class="badge-virtual">Batalla virtual</span>
             <a href="https://www.youtube.com/watch?v=Gtb9q58NTfA" target="_blank" rel="noopener noreferrer" class="badge-youtube">
               <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               Ver en YouTube
@@ -922,30 +912,35 @@
             Ver en YouTube
           </a>
         </div>
-       <!-- #14 -->
+
+        <!-- #14 -->
         <div class="battle-card">
           <div class="battle-info">
-            <span class="battle-title">#13. Aka Ele vs. Bizor</span>
+            <span class="battle-title">#14. Aka Ele vs. Bizor</span>
             <span class="battle-date">12/12/2026</span>
           </div>
-          <a href="https://www.youtube.com/watch?v=bs4Z7PwV9qM&t=624s">
+          <a href="https://www.youtube.com/watch?v=bs4Z7PwV9qM&t=624s" target="_blank" rel="noopener noreferrer" class="badge-youtube">
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             Ver en YouTube
           </a>
         </div>
-        
 
-    <div class="battle-card">
-          <div class="battle-info">
-            <span class="battle-title">#13. Aka Ele vs. Bizor</span>
-            <span class="battle-date">12/12/2026</span>
-          </div>
-          <a href="https://www.youtube.com/watch?v=bs4Z7PwV9qM&t=624s">
-            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            Ver en YouTube
-          </a>
-        </div>
-  
+      </div>
+    </section>
+
+    <!-- Right Column: Sidebar & Annotations -->
+    <aside>
+      <div class="section-title">
+        <span>Anotaciones</span>
+      </div>
+
+      <div class="annotation-box">
+        <h3>Fecha de lanzamiento</h3>
+        <p>El asterisco (<strong>*</strong>) indica enfrentamientos donde no se cuenta con la fecha oficial del evento, por lo que se toma la fecha de publicación en YouTube.</p>
+      </div>
+
+      <div class="back-nav">
+        <a href="./" class="back-btn">Volver al catálogo</a>
       </div>
     </aside>
 
